@@ -1,0 +1,16 @@
+.venv/
+.env
+.env.*
+!.env.example
+node_modules/
+public/vendor/
+.vercel/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+coverage/
+test-results/
+dumps/
+*.dump
+*.log

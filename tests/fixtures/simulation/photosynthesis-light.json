@@ -1,0 +1,1453 @@
+[
+  {
+    "name": "required comparisons and completion with immutable earlier trials",
+    "experiment_id": "photosynthesis-light",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "INSUFFICIENT_TRIALS",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 50,
+              "co2": 100,
+              "trials": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 0
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 0,
+              "co2": 100,
+              "trials": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 0,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 0,
+                  "co2": 100,
+                  "rate_index": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 50
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 50,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 0,
+                  "co2": 100,
+                  "rate_index": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 50,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 0,
+                  "co2": 100,
+                  "rate_index": 0
+                },
+                {
+                  "light": 50,
+                  "co2": 100,
+                  "rate_index": 70
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "INSUFFICIENT_TRIALS",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 50,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 0,
+                  "co2": 100,
+                  "rate_index": 0
+                },
+                {
+                  "light": 50,
+                  "co2": 100,
+                  "rate_index": 70
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 100
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 100,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 0,
+                  "co2": 100,
+                  "rate_index": 0
+                },
+                {
+                  "light": 50,
+                  "co2": 100,
+                  "rate_index": 70
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 100,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 0,
+                  "co2": 100,
+                  "rate_index": 0
+                },
+                {
+                  "light": 50,
+                  "co2": 100,
+                  "rate_index": 70
+                },
+                {
+                  "light": 100,
+                  "co2": 100,
+                  "rate_index": 100
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "light": 100,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 0,
+                  "co2": 100,
+                  "rate_index": 0
+                },
+                {
+                  "light": 50,
+                  "co2": 100,
+                  "rate_index": 70
+                },
+                {
+                  "light": 100,
+                  "co2": 100,
+                  "rate_index": 100
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "light": 100,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 0,
+                  "co2": 100,
+                  "rate_index": 0
+                },
+                {
+                  "light": 50,
+                  "co2": 100,
+                  "rate_index": 70
+                },
+                {
+                  "light": 100,
+                  "co2": 100,
+                  "rate_index": 100
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 60
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  },
+  {
+    "name": "limiting CO2, zero boundaries and alternate levels",
+    "experiment_id": "photosynthesis-light",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 100
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 100,
+              "co2": 100,
+              "trials": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": 25
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 100,
+              "co2": 25,
+              "trials": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 100,
+              "co2": 25,
+              "trials": [
+                {
+                  "light": 100,
+                  "co2": 25,
+                  "rate_index": 40
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 0
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 0,
+              "co2": 25,
+              "trials": [
+                {
+                  "light": 100,
+                  "co2": 25,
+                  "rate_index": 40
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 0,
+              "co2": 25,
+              "trials": [
+                {
+                  "light": 100,
+                  "co2": 25,
+                  "rate_index": 40
+                },
+                {
+                  "light": 0,
+                  "co2": 25,
+                  "rate_index": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": 0
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 0,
+              "co2": 0,
+              "trials": [
+                {
+                  "light": 100,
+                  "co2": 25,
+                  "rate_index": 40
+                },
+                {
+                  "light": 0,
+                  "co2": 25,
+                  "rate_index": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 100
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 100,
+              "co2": 0,
+              "trials": [
+                {
+                  "light": 100,
+                  "co2": 25,
+                  "rate_index": 40
+                },
+                {
+                  "light": 0,
+                  "co2": 25,
+                  "rate_index": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 100,
+              "co2": 0,
+              "trials": [
+                {
+                  "light": 100,
+                  "co2": 25,
+                  "rate_index": 40
+                },
+                {
+                  "light": 0,
+                  "co2": 25,
+                  "rate_index": 0
+                },
+                {
+                  "light": 100,
+                  "co2": 0,
+                  "rate_index": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "INSUFFICIENT_TRIALS",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 100,
+              "co2": 0,
+              "trials": [
+                {
+                  "light": 100,
+                  "co2": 25,
+                  "rate_index": 40
+                },
+                {
+                  "light": 0,
+                  "co2": 25,
+                  "rate_index": 0
+                },
+                {
+                  "light": 100,
+                  "co2": 0,
+                  "rate_index": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "table 25 and 75, duplicates consume slots, trial eleven rejected",
+    "experiment_id": "photosynthesis-light",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 25
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 25,
+              "co2": 100,
+              "trials": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 25,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 75
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TRIAL_LIMIT",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "INSUFFICIENT_TRIALS",
+          "state": {
+            "experiment_id": "photosynthesis-light",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "light": 75,
+              "co2": 100,
+              "trials": [
+                {
+                  "light": 25,
+                  "co2": 100,
+                  "rate_index": 40
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                },
+                {
+                  "light": 75,
+                  "co2": 100,
+                  "rate_index": 90
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "strict malformed schema",
+    "experiment_id": "photosynthesis-light",
+    "version": 1,
+    "actions": [
+      {
+        "action": null,
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {},
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "finish"
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "run_trial",
+          "params": {
+            "extra": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "unknown",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {},
+          "seq": 1
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 60
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": "50"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": -25
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 125
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": null
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_light",
+          "params": {
+            "level": 25.5
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": 60
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": "50"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": -25
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": 125
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": null
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_co2",
+          "params": {
+            "level": 25.5
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  }
+]

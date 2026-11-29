@@ -1,0 +1,2071 @@
+[
+  {
+    "name": "default no water, day boundaries, lock and completion",
+    "experiment_id": "seed-germination",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "NOT_STARTED",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "NOT_STARTED",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 0,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_STARTED",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 0,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": true,
+            "temperature": "suitable",
+            "oxygen": true
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "CONDITIONS_LOCKED",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 0,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 1,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 2,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 3,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 4,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "NOT_ENOUGH_DAYS",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 4,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 5,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                },
+                {
+                  "day": 5,
+                  "control_count": 9,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "DAY_LIMIT",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 5,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                },
+                {
+                  "day": 5,
+                  "control_count": 9,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 5,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                },
+                {
+                  "day": 5,
+                  "control_count": 9,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 5,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                },
+                {
+                  "day": 5,
+                  "control_count": 9,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": 1,
+            "temperature": "cold",
+            "oxygen": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  },
+  {
+    "name": "cold only follows fixed day table and ends at two",
+    "experiment_id": "seed-germination",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": true,
+            "temperature": "cold",
+            "oxygen": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 0,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 1,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 2,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 3,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 4,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 1
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 5,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 1
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 1
+                },
+                {
+                  "day": 5,
+                  "control_count": 9,
+                  "test_count": 2
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 5,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 1
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 1
+                },
+                {
+                  "day": 5,
+                  "control_count": 9,
+                  "test_count": 2
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "oxygen only ends at zero",
+    "experiment_id": "seed-germination",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": true,
+            "temperature": "suitable",
+            "oxygen": false
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "started": true,
+              "day": 0,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "started": true,
+              "day": 1,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "started": true,
+              "day": 2,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "started": true,
+              "day": 3,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "started": true,
+              "day": 4,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_day",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "started": true,
+              "day": 5,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                },
+                {
+                  "day": 5,
+                  "control_count": 9,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "started": true,
+              "day": 5,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 1,
+                  "control_count": 0,
+                  "test_count": 0
+                },
+                {
+                  "day": 2,
+                  "control_count": 2,
+                  "test_count": 0
+                },
+                {
+                  "day": 3,
+                  "control_count": 5,
+                  "test_count": 0
+                },
+                {
+                  "day": 4,
+                  "control_count": 8,
+                  "test_count": 0
+                },
+                {
+                  "day": 5,
+                  "control_count": 9,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "control must be standard, exactly one differing variable, rejection recovery",
+    "experiment_id": "seed-germination",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "control",
+            "water": false,
+            "temperature": "suitable",
+            "oxygen": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "INVALID_CONTROL",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "control",
+            "water": true,
+            "temperature": "cold",
+            "oxygen": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "INVALID_CONTROL",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "control",
+            "water": true,
+            "temperature": "suitable",
+            "oxygen": false
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "INVALID_CONTROL",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": false
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "control",
+            "water": true,
+            "temperature": "suitable",
+            "oxygen": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": true,
+            "temperature": "suitable",
+            "oxygen": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ONE_VARIABLE_ONLY",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": false,
+            "temperature": "cold",
+            "oxygen": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ONE_VARIABLE_ONLY",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": false,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": true,
+            "temperature": "cold",
+            "oxygen": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": false,
+              "day": 0,
+              "history": []
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "seed-germination",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "control": {
+                "water": true,
+                "temperature": "suitable",
+                "oxygen": true
+              },
+              "test": {
+                "water": true,
+                "temperature": "cold",
+                "oxygen": true
+              },
+              "started": true,
+              "day": 0,
+              "history": [
+                {
+                  "day": 0,
+                  "control_count": 0,
+                  "test_count": 0
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "strict boolean, enum, missing and extra schema",
+    "experiment_id": "seed-germination",
+    "version": 1,
+    "actions": [
+      {
+        "action": null,
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {},
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "start"
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {
+            "extra": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "reset",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "toString",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "constructor",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "__proto__",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": [],
+          "seq": 1
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": 1,
+            "temperature": "suitable",
+            "oxygen": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": "false",
+            "temperature": "suitable",
+            "oxygen": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": null,
+            "temperature": "suitable",
+            "oxygen": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": true,
+            "temperature": "suitable",
+            "oxygen": 0
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": true,
+            "temperature": "suitable",
+            "oxygen": "true"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "test",
+            "water": true,
+            "temperature": "hot",
+            "oxygen": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "configure_tray",
+          "params": {
+            "tray": "other",
+            "water": true,
+            "temperature": "suitable",
+            "oxygen": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  }
+]

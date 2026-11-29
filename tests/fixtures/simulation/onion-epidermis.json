@@ -1,0 +1,947 @@
+[
+  {
+    "name": "preparation, focus ordering, high magnification and completion",
+    "experiment_id": "onion-epidermis",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dropper",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WRONG_TOOL_TARGET",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 0,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "NOT_MOUNTED",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 0,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 4
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "NOT_MOUNTED",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 0,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "NOT_MOUNTED",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 0,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "forceps",
+            "target": "onion"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 1,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "onion_sample",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 2,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dropper",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 3,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "coverslip",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 4,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "prepared_slide",
+            "target": "microscope"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "forceps",
+            "target": "onion"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WRONG_TOOL_TARGET",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "FOCUS_FIRST",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "FOCUS_FIRST",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 10
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "FOCUS_FIRST",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 4
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "START_LOW",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 10
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 10,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 10,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 40,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "USE_FINE_FOCUS",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 40,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 40,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "step": 5,
+              "objective": 40,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "step": 5,
+              "objective": 40,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 100
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  },
+  {
+    "name": "lowering objective clears focus, same objective preserves focus, completion at low power",
+    "experiment_id": "onion-epidermis",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "forceps",
+            "target": "onion"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 1,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "onion_sample",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 2,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dropper",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 3,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "coverslip",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 4,
+              "objective": null,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "prepared_slide",
+            "target": "microscope"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 10
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 10,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "USE_FINE_FOCUS",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 10,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 10,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 4
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "FOCUS_FIRST",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": false
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 4
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": true
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "onion-epidermis",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "step": 5,
+              "objective": 4,
+              "focused": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "strict malformed schemas",
+    "experiment_id": "onion-epidermis",
+    "version": 1,
+    "actions": [
+      {
+        "action": null,
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {},
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "reset",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "observe"
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {},
+          "seq": 1
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {
+            "extra": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": []
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 100
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": "4"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "auto"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "unknown",
+            "target": "onion"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "forceps",
+            "target": "unknown"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  }
+]
