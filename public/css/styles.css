@@ -223,3 +223,26 @@ label[for="history-filter"] { display: block; margin-top: 1.25rem; }
 .sim-workbench .seed-day { color: #265339; font-size: 1.15rem; font-weight: 700; margin: 1rem 0 .5rem; }
 @media (max-width: 440px) { .seed-trays { grid-template-columns: 1fr; } }
 @media (max-width: 400px) { .sim-workbench { padding: .75rem; } .sim-targets { gap: .3rem; } .sim-targets button { padding: .45rem .25rem; font-size: .76rem; } }
+/* Phase4 workbenches reuse the lab layout and source/target controls. */
+.tool-symbol { display:block; font-size:1.6rem; color:var(--green, #286249); }
+.specimen-field { width:min(100%, 360px); margin:1rem auto; }
+.specimen-field svg { display:block; width:100%; height:auto; }
+.sample-stage { text-align:center; }
+.paired-observations { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; }
+.paired-observations figure { margin:0; min-width:0; text-align:center; }
+.paired-observations svg { width:100%; height:auto; }
+.paired-observations figcaption { font-size:.85rem; }
+.mitosis-field svg { display:block; width:100%; height:auto; }
+.dna-workbench .sim-targets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+.dna-workbench .sim-targets button { min-width:0; flex-direction:column; padding:.5rem; }
+.base-pair { display:flex; align-items:center; gap:.2rem; font-size:1.15rem; color:#376e81; }
+.card-meta { font-size:.85rem; color:var(--muted); }
+.card-start { margin-top:1rem; align-self:flex-start; }
+.art-protist-observation,.art-cell-comparison { background:#eef2df; color:#537453; }
+.art-stem-water-transport { background:#e5f0eb; color:#417766; }
+.art-starch-digestion,.art-lung-ventilation { background:#f5e9df; color:#8d6856; }
+.art-mitosis-model,.art-dna-complement { background:#eaeaf4; color:#676489; }
+.specimen-notes { padding:1rem; background:#f3f7ed; border-radius:12px; }
+.protist-swim { animation:protist-swim 4s ease-in-out infinite alternate; transform-origin:center; }
+@keyframes protist-swim { from { transform:translate(-8px, -5px) rotate(-4deg); } to { transform:translate(10px, 6px) rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .protist-swim { animation:none; } }

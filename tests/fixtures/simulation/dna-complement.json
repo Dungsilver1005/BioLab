@@ -1,0 +1,1304 @@
+[
+  {
+    "name": "complements wrong pairing boundary strict schema completion",
+    "experiment_id": "dna-complement",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "BUILD_FIRST",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "A",
+            "target": "position_1"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WRONG_BASE",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "U",
+            "target": "position_1"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_0"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_7"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {
+            "score": 100
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_1"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_1"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "A",
+            "target": "position_2"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "A",
+            "target": "position_2"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                null,
+                null,
+                null,
+                null
+              ],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "C",
+            "target": "position_3"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                null,
+                null,
+                null
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "C",
+            "target": "position_3"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                null,
+                null,
+                null
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "G",
+            "target": "position_4"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                null,
+                null
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "G",
+            "target": "position_4"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                null,
+                null
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "G",
+            "target": "position_5"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                null
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "G",
+            "target": "position_5"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                null
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_6"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_6"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_1"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {
+            "extra": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  },
+  {
+    "name": "reverse placement",
+    "experiment_id": "dna-complement",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "BUILD_FIRST",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "A",
+            "target": "position_1"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WRONG_BASE",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "U",
+            "target": "position_1"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_0"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_7"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {
+            "score": 100
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_6"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "T"
+              ],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_6"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "T"
+              ],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "G",
+            "target": "position_5"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                null,
+                "G",
+                "T"
+              ],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "G",
+            "target": "position_5"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                null,
+                "G",
+                "T"
+              ],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "G",
+            "target": "position_4"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "G",
+            "target": "position_4"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                null,
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "C",
+            "target": "position_3"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "C",
+            "target": "position_3"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                null,
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "A",
+            "target": "position_2"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "A",
+            "target": "position_2"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                null,
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_1"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_1"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "T",
+            "target": "position_1"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "dna-complement",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "template": [
+                "A",
+                "T",
+                "G",
+                "C",
+                "C",
+                "A"
+              ],
+              "pairs": [
+                "T",
+                "A",
+                "C",
+                "G",
+                "G",
+                "T"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {
+            "extra": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  }
+]

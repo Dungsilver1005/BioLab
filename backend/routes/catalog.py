@@ -9,9 +9,14 @@ from pymongo.errors import PyMongoError
 from backend.database import get_database, StorageConfigurationError, StorageUnavailable
 from backend.repositories.experiments import ExperimentsRepository
 from backend.services.serialization import experiment_dto
+from backend.services.experiment_content import PRESENTATION_FIELDS
 
 CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "experiments.json"
 CANONICAL = {"onion-epidermis": (1, 6), "photosynthesis-light": (1, 7), "seed-germination": (1, 7)}
+CANONICAL.update({'protist-observation': (1, 6), 'cell-comparison': (1, 6)})
+CANONICAL['stem-water-transport'] = (1, 7)
+CANONICAL.update({'starch-digestion': (1, 8), 'lung-ventilation': (1, 8)})
+CANONICAL.update({'mitosis-model': (1, 9), 'dna-complement': (1, 9)})
 SUMMARY_FIELDS = ("id", "version", "title", "grade", "description")
 RECORD_FIELDS = set(SUMMARY_FIELDS) | {"objectives", "tools", "steps"}
 catalog = Blueprint("catalog", __name__)
@@ -32,8 +37,8 @@ def load_catalog(path=CATALOG_PATH):
         raise CatalogError("Không thể đọc catalog thí nghiệm; kiểm tra file JSON UTF-8.") from error
     valid = isinstance(payload, dict) and set(payload) == {"experiments"}
     records = payload.get("experiments") if valid else None
-    if not isinstance(records, list) or len(records) != 3:
-        raise CatalogError("Catalog phải có đúng 3 thí nghiệm MVP.")
+    if not isinstance(records, list) or len(records) != len(CANONICAL):
+        raise CatalogError("Catalog phải có đủ các thí nghiệm canonical đã triển khai.")
     seen = set()
     for record in records:
         if not isinstance(record, dict) or set(record) != RECORD_FIELDS:
@@ -67,7 +72,8 @@ def list_experiments():
     if isinstance(records, tuple):
         return records
     return {"experiments": [
-        {key: record[key] for key in SUMMARY_FIELDS}
+        {key: record[key] for key in SUMMARY_FIELDS} | {
+            key: current_app.extensions['catalog_content'][record['id']][key] for key in PRESENTATION_FIELDS}
         for record in records.values()
     ]}
 
@@ -80,7 +86,7 @@ def experiment_detail(experiment_id):
     record = records.get(experiment_id)
     if record is None:
         abort(404)
-    return record
+    return record | current_app.extensions['catalog_content'][experiment_id]
 
 
 def catalog_records():

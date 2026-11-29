@@ -60,7 +60,7 @@ def test_seed_twice_preserves_ids_and_canonical_content(atlas_config):
     before = {doc['slug']: doc for doc in db.experiments.find({})}
     assert seed_database.seed(atlas_config)['inserted'] == 0
     after = {doc['slug']: doc for doc in db.experiments.find({})}
-    assert before == after and len(after) == 3
+    assert before == after and len(after) == len(seed_database.catalog_documents())
     for slug, record in load_catalog().items():
         assert {key: value for key, value in after[slug].items() if key not in {'_id', 'slug'}} == {
             key: value for key, value in record.items() if key != 'id'}
@@ -130,7 +130,7 @@ def test_seed_conflict_rolls_back_real_transaction(atlas_config, monkeypatch):
     with pytest.raises(seed_database.SeedConflict):
         seed_database.seed(atlas_config)
     assert db.experiments.find_one({'_id': temporary['_id']}) is None
-    assert db.experiments.count_documents({}) == 3
+    assert db.experiments.count_documents({}) == len(load_catalog())
 
 
 def test_validator_conflict_fails_without_overwrite(atlas_config):

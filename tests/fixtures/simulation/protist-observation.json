@@ -1,0 +1,1546 @@
+[
+  {
+    "name": "wrong tools order boundaries schema and completion",
+    "experiment_id": "protist-observation",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "NOT_MOUNTED",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": null,
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "coverslip",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "SAMPLE_FIRST",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": null,
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "water",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WRONG_SAMPLE",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": null,
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "prepared_slide",
+            "target": "microscope"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "COVER_FIRST",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": null,
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "euglena_sample",
+            "target": "microscope"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WRONG_TOOL_TARGET",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": null,
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "COMPARE_FIRST",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": null,
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 20
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine",
+            "extra": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": {},
+            "target": "slide"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {
+            "seq": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "observe"
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "unknown",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "euglena_sample",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "coverslip",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "prepared_slide",
+            "target": "microscope"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "FOCUS_FIRST",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": true,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "HIGH_POWER",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": true,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": false,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "FOCUS_FIRST",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": false,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "USE_FINE_FOCUS",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": false,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "euglena"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "euglena"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "paramecium_sample",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [
+                "euglena"
+              ],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "coverslip",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [
+                "euglena"
+              ],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "prepared_slide",
+            "target": "microscope"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": false,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "FOCUS_FIRST",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": false,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": true,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "HIGH_POWER",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": true,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": false,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "FOCUS_FIRST",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": false,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "USE_FINE_FOCUS",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": false,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "euglena"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "euglena",
+                "paramecium"
+              ],
+              "step": 6
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "euglena",
+                "paramecium"
+              ],
+              "step": 6
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "euglena",
+                "paramecium"
+              ],
+              "step": 7
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "euglena",
+                "paramecium"
+              ],
+              "step": 7
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {
+            "extra": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  },
+  {
+    "name": "reverse valid order",
+    "experiment_id": "protist-observation",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "paramecium_sample",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "coverslip",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "prepared_slide",
+            "target": "microscope"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": false,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": true,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": false,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "paramecium",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "euglena_sample",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": false,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "coverslip",
+            "target": "slide"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": false,
+              "objective": 10,
+              "focused": false,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "prepared_slide",
+            "target": "microscope"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": false,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "coarse"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 10,
+              "focused": true,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": false,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "focus",
+          "params": {
+            "mode": "fine"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_objective",
+          "params": {
+            "x": 40
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "paramecium"
+              ],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "paramecium",
+                "euglena"
+              ],
+              "step": 6
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "paramecium",
+                "euglena"
+              ],
+              "step": 6
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "paramecium",
+                "euglena"
+              ],
+              "step": 7
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "protist-observation",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "sample": "euglena",
+              "covered": true,
+              "mounted": true,
+              "objective": 40,
+              "focused": true,
+              "observed": [
+                "paramecium",
+                "euglena"
+              ],
+              "step": 7
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "observe",
+          "params": {
+            "extra": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      }
+    ]
+  }
+]

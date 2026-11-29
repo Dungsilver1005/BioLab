@@ -2,6 +2,7 @@ import { getAttempts } from './api.js';
 import { escapeHtml } from './catalog.js';
 import { attemptPath } from './router.js';
 const titles = { 'onion-epidermis': 'Biểu bì hành', 'photosynthesis-light': 'Quang hợp', 'seed-germination': 'Nảy mầm' };
+Object.assign(titles, { 'protist-observation':'Nguyên sinh vật','cell-comparison':'So sánh tế bào','stem-water-transport':'Vận chuyển nước','starch-digestion':'Tiêu hóa tinh bột','lung-ventilation':'Thông khí phổi','mitosis-model':'Nguyên phân','dna-complement':'DNA bổ sung' });
 export function renderStudent() {
   return `<section class="panel"><p class="eyebrow">GÓC HỌC SINH</p><h1 tabindex="-1">Thực hành của tôi</h1><p data-profile-name></p><a class="button button-primary" href="#/experiments">Chọn thí nghiệm</a>
   <label for="history-filter">Lọc thí nghiệm</label><select id="history-filter"><option value="">Tất cả</option>${Object.entries(titles).map(([id, title]) => `<option value="${id}">${title}</option>`).join('')}</select>

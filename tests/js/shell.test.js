@@ -21,7 +21,7 @@ test('hash router resolves home/library/labs and safely rejects malformed paths'
 test('search handles Vietnamese accents, đ, whitespace, grade and empty results', () => {
   assert.equal(filterExperiments(records, '  te bao  ')[0].id, 'onion-epidermis');
   assert.equal(filterExperiments(records, 'dieu kien')[0].id, 'seed-germination');
-  assert.equal(filterExperiments(records, '', '7').length, 2);
+  assert.equal(filterExperiments(records, '', '7').length, 3);
   assert.equal(filterExperiments(records, 'hành', '7').length, 0);
   assert.match(renderCards([]), /Chưa tìm thấy/);
 });
@@ -55,7 +55,7 @@ test('API client uses same origin, signal and encoded slug', async () => {
     assert.equal(options.signal, signal);
     return { ok: true, json: async () => ({ experiments: records }) };
   };
-  assert.equal((await getExperiments({ fetcher, signal })).length, 3);
+  assert.equal((await getExperiments({ fetcher, signal })).length, records.length);
   await getExperiment('a/b', { fetcher: async (path) => {
     assert.equal(path, '/api/experiments/a%2Fb');
     return { ok: true, json: async () => records[0] };

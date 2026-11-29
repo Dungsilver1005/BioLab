@@ -1,6 +1,6 @@
 import { parseRoute, attemptPath } from './router.js';
 import { getExperiments, getExperiment, startAttempt } from './api.js';
-import { escapeHtml, renderCatalog, bindFilters, renderCards } from './catalog.js';
+import { escapeHtml, renderCatalog, bindFilters, renderCards, loadPracticeProgress } from './catalog.js';
 import { renderLab, mountLab } from './lab.js';
 import { accountState, loadSession, renderAuth, bindAuth, signOut, renderAccountNav } from './auth.js';
 import { renderStudent, mountStudent } from './student.js';
@@ -11,8 +11,8 @@ export { escapeHtml } from './catalog.js';
 function renderHome(records) {
   return `<section class="hero"><div class="hero-copy"><p class="eyebrow">PHÒNG THÍ NGHIỆM SINH HỌC ẢO</p><h1 tabindex="-1">Khơi mở tò mò.<br><span>Khám phá sự sống.</span></h1><p>Một không gian để đặt câu hỏi, tìm hiểu và chuẩn bị thực hành. Bắt đầu hành trình Sinh học của bạn cùng BioLab.</p><a class="button button-primary" href="#/experiments">Khám phá thư viện</a><p class="hero-note">Dành cho học sinh trung học cơ sở</p></div>
   <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 420 340" focusable="false"><circle cx="218" cy="170" r="146" fill="#215b4b"/><circle cx="218" cy="170" r="112" fill="none" stroke="#43806c" stroke-dasharray="4 8"/><g stroke="#d9eee0" stroke-width="12" stroke-linejoin="round"><path d="m192 76 58 33-14 25-58-33z" fill="#a6d4b6"/><path d="m199 110-35 64 29 17 36-64" fill="#f0b68c"/><path d="M225 154c67 16 70 101-14 103" fill="none"/><path d="M161 209h79m-43 0v62m-54 0h128" fill="none" stroke-linecap="round"/></g><rect x="100" y="113" width="62" height="62" rx="15" fill="#e9f5d8" transform="rotate(-12 131 144)"/><path d="M117 149q1-26 26-24 2 24-26 24m3-2 19-17" fill="none" stroke="#3c7651" stroke-width="3"/><circle cx="307" cy="244" r="34" fill="#f3bc98"/><g fill="none" stroke="#794c36" stroke-width="2"><rect x="290" y="231" width="34" height="25" rx="6"/><path d="M301 231v25m12-25v25m-23-13h34"/></g><circle cx="309" cy="89" r="7" fill="#a6d4b6"/><circle cx="101" cy="238" r="5" fill="#f3bc98"/></svg><span class="art-caption">TỪ NHỮNG ĐIỀU NHỎ BÉ</span></div></section>
-  <section class="home-library"><div class="section-heading"><div><p class="eyebrow">HỌC QUA KHÁM PHÁ</p><h2>Bắt đầu với một thí nghiệm</h2></div><a class="text-link" href="#/experiments">Xem thư viện</a></div><div class="card-grid">${renderCards(records)}</div></section>
-  <section class="learning-note"><div class="note-icon" aria-hidden="true">✦</div><div><h2>Hiểu trước khi thực hành</h2><p>Đọc mục tiêu, làm quen dụng cụ rồi thực hành từng bước. Khách có thể thử ba mô phỏng không lưu tiến độ. Học sinh đăng nhập để lưu lượt và tiếp tục từ lịch sử; hình ảnh và dữ liệu đều mang tính minh họa.</p></div></section>`;
+  <section class="home-library"><div class="section-heading"><div><p class="eyebrow">HỌC QUA KHÁM PHÁ</p><h2>Bắt đầu với một thí nghiệm</h2></div><a class="text-link" href="#/experiments">Xem thư viện</a></div><div class="card-grid">${renderCards(records.slice(0,3))}</div></section>
+  <section class="learning-note"><div class="note-icon" aria-hidden="true">✦</div><div><h2>Hiểu trước khi thực hành</h2><p>Đọc mục tiêu, làm quen dụng cụ rồi thực hành từng bước. Khách có thể thử các mô phỏng không lưu tiến độ. Học sinh đăng nhập để lưu lượt và tiếp tục từ lịch sử; hình ảnh và dữ liệu đều mang tính minh họa.</p></div></section>`;
 }
 
 function renderError(message, missing = false) {
@@ -99,7 +99,12 @@ export function startApp(documentRef = document, windowRef = window) {
         if (current !== generation) return;
         root.innerHTML = route.name === 'home' ? renderHome(records) : renderCatalog(records);
         if (route.name === 'experiments') {
-          bindFilters(root, records, signal);
+          const applyProgress = bindFilters(root, records, signal);
+          await sessionReady;
+          if (current !== generation) return;
+          loadPracticeProgress(records,{student:accountState().user?.role === 'student',signal}).then((progress)=>{
+            if (!signal.aborted && current === generation) applyProgress(progress);
+          });
           title = 'Thư viện thí nghiệm · BioLab';
         }
       }

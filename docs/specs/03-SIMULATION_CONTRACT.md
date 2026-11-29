@@ -1,5 +1,7 @@
 # Simulation Engine — contract v1
 
+Phase4 (D24) bổ sung v1 của protist-observation, cell-comparison, stem-water-transport, starch-digestion, lung-ventilation, mitosis-model, dna-complement. Danh sách3 ở mục A là nền Phase1–3 được giữ nguyên; không thay semantics/state của các lab cũ. Chi tiết mới ở GRADE06–09, cùng registry/transport/score/fixture contract bên dưới.
+
 ## A. State, action, reducer
 
 Tên chính thức của experiment: `onion-epidermis`, `photosynthesis-light`, `seed-germination`; version số nguyên `1`. ID ở contract này là experiment slug công khai; ObjectId nội bộ MongoDB không đi vào reducer. ID và version ổn định, không dùng tên tiếng Việt làm key. Spec từng thí nghiệm là nguồn chuẩn về data và luật.

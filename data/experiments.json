@@ -59,6 +59,348 @@
         {"position": 4, "title": "Theo dõi từng ngày", "instruction": "Tiến từng ngày từ 0 đến 5, đọc số hạt nảy mầm của hai khay trong bảng."},
         {"position": 5, "title": "So sánh và nhận xét", "instruction": "Sau ngày 5, so sánh khay thử nghiệm với đối chứng. Số liệu là giả lập minh họa, không dự đoán mọi hạt ngoài đời."}
       ]
+    },
+    {
+      "id": "protist-observation",
+      "version": 1,
+      "title": "Quan sát nguyên sinh vật",
+      "grade": 6,
+      "description": "Chuẩn bị hai mẫu trùng roi xanh và trùng giày, lấy nét và so sánh hình dạng, cách di chuyển trên sơ đồ mô phỏng minh họa.",
+      "objectives": [
+        "Dùng kính từ vật kính thấp lên cao.",
+        "Phân biệt trùng roi xanh và trùng giày từ hình dạng và bộ phận di chuyển."
+      ],
+      "tools": [
+        "Mẫu trùng roi xanh",
+        "Mẫu trùng giày",
+        "Ống nhỏ giọt",
+        "Lam kính",
+        "Lamen",
+        "Kính hiển vi"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Chọn mẫu",
+          "instruction": "Chuyển một mẫu sinh vật lên lam kính; nước sạch không thay thế mẫu sinh vật."
+        },
+        {
+          "position": 2,
+          "title": "Phủ mẫu",
+          "instruction": "Dùng lamen phủ mẫu trên lam."
+        },
+        {
+          "position": 3,
+          "title": "Đưa lên kính",
+          "instruction": "Chuyển tiêu bản đã phủ lên kính hiển vi."
+        },
+        {
+          "position": 4,
+          "title": "Tìm mẫu",
+          "instruction": "Lấy nét ở 10× trước khi tăng lên 40×; ở 40× dùng chỉnh tinh."
+        },
+        {
+          "position": 5,
+          "title": "Ghi mẫu thứ nhất",
+          "instruction": "Ghi quan sát hình dạng và bộ phận chuyển động ở 40×."
+        },
+        {
+          "position": 6,
+          "title": "Đổi mẫu",
+          "instruction": "Chuẩn bị mẫu còn lại, lấy nét và ghi quan sát; thứ tự hai mẫu tùy chọn."
+        },
+        {
+          "position": 7,
+          "title": "So sánh",
+          "instruction": "Hoàn thành so sánh sau khi đã ghi đủ hai mẫu."
+        }
+      ]
+    },
+    {
+      "id": "cell-comparison",
+      "version": 1,
+      "title": "So sánh tế bào thực vật và động vật",
+      "grade": 6,
+      "description": "Quan sát tiêu bản minh họa tế bào lá và tế bào động vật. So sánh thành tế bào, màng, nhân và lục lạp bằng hình mô phỏng minh họa.",
+      "objectives": [
+        "Phân biệt các cấu trúc tiêu biểu trên hai tiêu bản.",
+        "Nhận biết lục lạp ở tế bào lá minh họa, không quy cho mọi tế bào thực vật."
+      ],
+      "tools": [
+        "Mẫu tế bào lá",
+        "Mẫu tế bào động vật",
+        "Lam kính",
+        "Lamen",
+        "Kính hiển vi"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Chọn tiêu bản",
+          "instruction": "Đặt mẫu tế bào lá hoặc động vật lên lam; hai mẫu có thể quan sát theo bất kỳ thứ tự."
+        },
+        {
+          "position": 2,
+          "title": "Phủ mẫu",
+          "instruction": "Đậy lamen lên mẫu đã chọn."
+        },
+        {
+          "position": 3,
+          "title": "Đưa lên kính",
+          "instruction": "Đặt tiêu bản đã phủ lên kính."
+        },
+        {
+          "position": 4,
+          "title": "Lấy nét",
+          "instruction": "Lấy nét ở 10×, tăng lên 40× và chỉnh tinh."
+        },
+        {
+          "position": 5,
+          "title": "Ghi cấu trúc",
+          "instruction": "Ghi quan sát mẫu ở 40×; hình là sơ đồ tăng tương phản để học cấu trúc."
+        },
+        {
+          "position": 6,
+          "title": "Đổi mẫu",
+          "instruction": "Làm lại với mẫu còn lại; so sánh thành và lục lạp với màng/nhân."
+        },
+        {
+          "position": 7,
+          "title": "Hoàn thành",
+          "instruction": "Hoàn thành khi đã ghi đủ hai mẫu; không khẳng định mọi tế bào thực vật có lục lạp."
+        }
+      ]
+    },
+    {
+      "id": "stem-water-transport",
+      "version": 1,
+      "title": "Vận chuyển nước trong thân cây",
+      "grade": 7,
+      "description": "Thiết kế cốc nước sạch đối chứng và cốc nước màu, theo dõi cành cần tây và lát cắt mạch gỗ trong mô phỏng minh họa định tính.",
+      "objectives": [
+        "Thiết lập đối chứng chỉ khác màu nước.",
+        "Quan sát nước màu đi theo mạch gỗ lên thân; phân biệt với toàn thân tự đổi màu."
+      ],
+      "tools": [
+        "Hai cốc nước",
+        "Hai cành cần tây tương đương",
+        "Ống nhỏ màu đỏ",
+        "Ống nhỏ màu xanh",
+        "Kéo cắt mô phỏng"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Đặt mẫu",
+          "instruction": "Chuyển cành cần tây vào cả hai cốc đối chứng và thử nghiệm."
+        },
+        {
+          "position": 2,
+          "title": "Tạo điều kiện",
+          "instruction": "Chỉ nhỏ màu đỏ hoặc xanh vào cốc thử nghiệm, giữ cốc đối chứng nước sạch; chuẩn bị theo thứ tự tùy chọn."
+        },
+        {
+          "position": 3,
+          "title": "Theo dõi",
+          "instruction": "Bắt đầu và tiến qua hai mốc thời gian minh họa; mốc không đại diện số giờ thật."
+        },
+        {
+          "position": 4,
+          "title": "Cắt quan sát",
+          "instruction": "Dùng kéo mô phỏng lên từng cốc để xem lát cắt mạch dẫn sau hai mốc."
+        },
+        {
+          "position": 5,
+          "title": "Hoàn thành",
+          "instruction": "So sánh mạch gỗ được nhuộm màu với đối chứng rồi hoàn thành."
+        }
+      ]
+    },
+    {
+      "id": "starch-digestion",
+      "version": 1,
+      "title": "Mô phỏng tiêu hóa tinh bột",
+      "grade": 8,
+      "description": "Chuẩn bị tinh bột với amylase và mẫu đối chứng, thay đổi nhiệt độ rồi thử iodine; kết quả là màu mô phỏng minh họa, không số đo thực nghiệm.",
+      "objectives": [
+        "Thiết kế mẫu enzyme và đối chứng.",
+        "Nhận biết ảnh hưởng nhiệt độ đến hoạt động amylase trong mô hình đơn giản.",
+        "Không suy ra glucose từ phép thử iodine."
+      ],
+      "tools": [
+        "Hai ống nghiệm",
+        "Hồ tinh bột",
+        "Dung dịch amylase mô phỏng",
+        "Nước",
+        "Iodine mô phỏng",
+        "Bể ủ"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Thêm tinh bột",
+          "instruction": "Dùng dụng cụ tinh bột vào cả hai ống."
+        },
+        {
+          "position": 2,
+          "title": "Đặt đối chứng",
+          "instruction": "Thêm nước vào ống đối chứng và amylase vào ống thử nghiệm; mỗi ống chỉ một chất thêm."
+        },
+        {
+          "position": 3,
+          "title": "Chọn nhiệt độ",
+          "instruction": "Chọn lạnh, ấm (37°C quy ước) hoặc đã đun sôi enzyme; đây là các điều kiện mô hình, không tốc độ thật."
+        },
+        {
+          "position": 4,
+          "title": "Ủ mẫu",
+          "instruction": "Ủ hai ống theo một chu kì minh họa, không đại diện thời gian phản ứng thật."
+        },
+        {
+          "position": 5,
+          "title": "Thử iodine",
+          "instruction": "Nhỏ iodine vào từng ống để quan sát màu còn tinh bột."
+        },
+        {
+          "position": 6,
+          "title": "So sánh",
+          "instruction": "So sánh đối chứng và ống enzyme. Iodine không xác nhận sản phẩm cuối là glucose."
+        }
+      ]
+    },
+    {
+      "id": "lung-ventilation",
+      "version": 1,
+      "title": "Mô hình thông khí ở phổi",
+      "grade": 8,
+      "description": "Lắp mô hình chai, bóng và màng cao su; kéo hoặc đẩy màng, so sánh bình kín với bình hở qua hình mô phỏng minh họa.",
+      "objectives": [
+        "Liên hệ chuyển động màng với thể tích, áp suất và luồng khí.",
+        "Nhận biết giới hạn mô hình chai cứng; không mô tả trao đổi khí hoặc bệnh lý."
+      ],
+      "tools": [
+        "Chai mô hình",
+        "Ống dẫn khí",
+        "Hai bóng mô hình phổi",
+        "Màng cao su",
+        "Nút kín"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Lắp mô hình",
+          "instruction": "Đặt ống dẫn, bóng và màng vào bình theo thứ tự tùy chọn."
+        },
+        {
+          "position": 2,
+          "title": "Đóng kín",
+          "instruction": "Chọn bình kín; có thể thử bình hở để thấy giới hạn."
+        },
+        {
+          "position": 3,
+          "title": "Hít vào mô phỏng",
+          "instruction": "Kéo màng xuống, quan sát bóng phồng và khí đi vào khi bình kín."
+        },
+        {
+          "position": 4,
+          "title": "Thở ra mô phỏng",
+          "instruction": "Đẩy màng lên để bóng xẹp và khí đi ra; lặp lại theo ý muốn."
+        },
+        {
+          "position": 5,
+          "title": "Hoàn thành",
+          "instruction": "Ghi nhận đủ kéo xuống và đẩy lên trong bình kín rồi hoàn thành."
+        }
+      ]
+    },
+    {
+      "id": "mitosis-model",
+      "version": 1,
+      "title": "Mô hình nguyên phân",
+      "grade": 9,
+      "description": "Thao tác với sơ đồ NST 2n=4: nhân đôi trước nguyên phân, xếp NST, gắn thoi, phân li và chia tế bào trong mô phỏng minh họa.",
+      "objectives": [
+        "Nhận biết nhân đôi diễn ra trước nguyên phân.",
+        "Giải thích mỗi tế bào con có bộ NST như tế bào mẹ ban đầu trong mô hình không đột biến."
+      ],
+      "tools": [
+        "Mô hình tế bào 2n=4",
+        "NST kép đánh số 1–4",
+        "Thoi phân bào",
+        "Bộ chia tế bào"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Nhân đôi trước phân bào",
+          "instruction": "Nhân đôi DNA/NST ở kì trung gian trước nguyên phân; không phải bước nhân đôi trong kì đầu."
+        },
+        {
+          "position": 2,
+          "title": "Sắp xếp NST",
+          "instruction": "Chọn từng NST kép 1–4 và đặt lên xích đạo; thứ tự tùy chọn."
+        },
+        {
+          "position": 3,
+          "title": "Gắn thoi",
+          "instruction": "Gắn thoi phân bào, có thể trước hoặc sau khi xếp NST."
+        },
+        {
+          "position": 4,
+          "title": "Phân li",
+          "instruction": "Tách các chromatid chị em về hai cực sau khi đủ NST và thoi."
+        },
+        {
+          "position": 5,
+          "title": "Chia tế bào",
+          "instruction": "Chia tế bào, quan sát hai bộ NST đơn 2n=4; số 4 là quy ước, không phải bộ NST người."
+        }
+      ]
+    },
+    {
+      "id": "dna-complement",
+      "version": 1,
+      "title": "Ghép DNA theo nguyên tắc bổ sung",
+      "grade": 9,
+      "description": "Chọn nucleotide A, T, G, C rồi ghép lên mạch bổ sung tại sáu vị trí tùy thứ tự; mô hình mô phỏng minh họa không phải trình tự gene thật.",
+      "objectives": [
+        "Áp dụng A–T, G–C để ghép mạch DNA.",
+        "Nhận biết hai mạch DNA ngược chiều, không coi hình thang phẳng là toàn bộ cấu trúc xoắn."
+      ],
+      "tools": [
+        "Mạch DNA mẫu",
+        "Nucleotide A",
+        "Nucleotide T",
+        "Nucleotide G",
+        "Nucleotide C"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Đọc mạch mẫu",
+          "instruction": "Mạch mẫu 5′–A T G C C A–3′, mạch đối diện ghi chiều 3′→5′."
+        },
+        {
+          "position": 2,
+          "title": "Chọn nucleotide",
+          "instruction": "Chọn A, T, G hoặc C."
+        },
+        {
+          "position": 3,
+          "title": "Ghép đúng vị trí",
+          "instruction": "Chọn vị trí 1–6 để ghép; vị trí có thể chọn theo bất kỳ thứ tự."
+        },
+        {
+          "position": 4,
+          "title": "Kiểm tra đủ cặp",
+          "instruction": "Ghép đủ A–T và G–C, có thể sửa vị trí đã đặt."
+        },
+        {
+          "position": 5,
+          "title": "Hoàn thành",
+          "instruction": "Hoàn thành và đối chiếu mạch 3′–T A C G G T–5′; mô hình không mô tả chi tiết cơ chế tái bản."
+        }
+      ]
     }
   ]
 }

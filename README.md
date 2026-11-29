@@ -2,9 +2,9 @@
 
 **Phần mềm mô phỏng phòng thí nghiệm Sinh học dành cho học sinh trung học cơ sở.**
 
-BioLab là ứng dụng web thực hành Sinh học ảo: học sinh thao tác với dụng cụ, thay đổi điều kiện, quan sát hiện tượng, ghi báo cáo và nhận phản hồi; giáo viên giao bài và theo dõi kết quả. Sản phẩm bổ trợ, không thay thế thực hành thật.
+BioLab là ứng dụng web thực hành Sinh học ảo: học sinh thao tác với dụng cụ, thay đổi điều kiện, quan sát hiện tượng và nhận phản hồi. Định hướng hiện tại là phòng thí nghiệm chuyên sâu; lớp học, giao bài, báo cáo, quiz, dashboard và CSV được hoãn (DEFERRED). Sản phẩm bổ trợ, không thay thế thực hành thật.
 
-> BioLab có ba lab biểu bì hành, quang hợp và nảy mầm. Khách thử local không lưu; học sinh đăng nhập có lịch sử, tiếp tục lượt đang làm, điểm quy trình do Python phía server chấm và lưu trên Atlas. Có session/CSRF, tài khoản giáo viên qua CLI. Lớp học/báo cáo/quiz chưa triển khai. Phase 3 chỉ nghiệm thu local theo D22/D23; P01-04 vẫn BLOCKED ở Vercel, chưa deploy. Xem [STATUS](docs/workflow/STATUS.md).
+> BioLab hiện có đúng 10 mô phỏng cho khối 6–9 (3/3/2/2). Ba lab cũ giữ ID/version 1; bảy lab mới gồm nguyên sinh vật, so sánh tế bào, vận chuyển nước, tiêu hóa tinh bột, thông khí phổi, nguyên phân và DNA bổ sung. Khách thử không lưu; student dùng backend chấm điểm/lưu lượt. Phase 4 local P04-01–08 DONE: Python+Atlas209 PASS/no skips, JS61 PASS, Browser E2E cả10 lab PASS. [Evidence](tests/e2e/phase04.md). P01-04 Vercel giữ BLOCKED; không deploy. Xem [STATUS](docs/workflow/STATUS.md).
 
 ## Công nghệ đã chọn
 
@@ -49,19 +49,47 @@ Mở `http://127.0.0.1:5000/`. Flask adapter local chỉ phục vụ `/` và fil
 
 Phase 2 dùng Chart.js 4.6.2 và esbuild 0.28.2 đã pin trong lockfile. Sau `npm ci`, chạy `npm run build:vendor` trước khi test hoặc mở ứng dụng; script chỉ bundle vendor vào `public/vendor/chart.js`, không bundle mã app, không dùng CDN. Thư mục vendor được sinh lại và giữ license Chart.js/@kurkle/color. View dùng [scatter data `{x,y}`](https://www.chartjs.org/docs/latest/charts/scatter.html) và [destroy chart khi rời lab](https://www.chartjs.org/docs/latest/developers/api.html); bảng HTML cung cấp cùng dữ liệu đã ghi.
 
-Thư viện ở `/#/experiments`, từng lab ở `/#/lab/<slug>`. Có ba thí nghiệm canonical: `onion-epidermis` (khối 6), `photosynthesis-light` và `seed-germination` (khối 7), version 1. API đọc JSON theo đường dẫn module, không phụ thuộc thư mục đang chạy; catalog thiếu/sai làm startup thất bại rõ ràng. Không có dữ liệu quiz/đáp án trong API hoặc public.
+Thư viện ở `/#/experiments`, từng lab ở `/#/lab/<slug>`. Ba thí nghiệm v1 gốc: `onion-epidermis` (khối 6), `photosynthesis-light` và `seed-germination` (khối 7), version 1. API đọc JSON theo đường dẫn module, không phụ thuộc thư mục đang chạy; catalog thiếu/sai làm startup thất bại rõ ràng. Không có dữ liệu quiz/đáp án trong API hoặc public.
 
-Demo local: ở lab hành, kéo thả hoặc chọn nguồn rồi chọn đích để chuẩn bị tiêu bản, lấy nét rồi quan sát. Ở quang hợp, giữ CO₂=100 và chạy ánh sáng 0/50/100 trước khi hoàn thành; bảng/biểu đồ chỉ dùng trial đã ghi. Ở nảy mầm, giữ đối chứng đủ điều kiện, thay đúng một biến ở khay thử nghiệm, bắt đầu rồi tiến đến ngày 5. Mỗi lab có nút tạo lượt mới; thao tác bằng bàn phím hoặc chạm được hỗ trợ. Không cần tài khoản, MongoDB hay LLM để chạy ba mô phỏng local.
+Demo local: ở lab hành, kéo thả hoặc chọn nguồn rồi chọn đích để chuẩn bị tiêu bản, lấy nét rồi quan sát. Ở quang hợp, giữ CO₂=100 và chạy ánh sáng 0/50/100 trước khi hoàn thành; bảng/biểu đồ chỉ dùng trial đã ghi. Ở nảy mầm, giữ đối chứng đủ điều kiện, thay đúng một biến ở khay thử nghiệm, bắt đầu rồi tiến đến ngày 5. Mỗi lab có nút tạo lượt mới; thao tác bằng bàn phím hoặc chạm được hỗ trợ. Không cần tài khoản, MongoDB hay LLM để chạy cả 10 mô phỏng local.
 
 Hình ảnh, chỉ số và số hạt đều là mô phỏng minh họa. Nội dung chưa được giáo viên thẩm định, chỉ dùng demo nội bộ. Đã có đăng ký/đăng nhập/đăng xuất, server grading/logs và lưu/resume thực hành; lớp/giao bài/báo cáo/quiz chưa triển khai. Xem [Phase 2 smoke](tests/e2e/phase02.md), [auth smoke](tests/e2e/auth.md) và [Phase 3 smoke](tests/e2e/phase03.md).
 
 Khi môi trường kiểm thử có Playwright/Chrome, giữ Flask chạy ở terminal riêng rồi dùng `node tests/e2e/run-phase02.mjs`. Có thể đặt `BIOLAB_PLAYWRIGHT_MODULE` tới `index.mjs` của Playwright hoặc playwright-core có sẵn (không phải dependency runtime của app), `BIOLAB_BASE_URL` tới server local (mặc định `http://127.0.0.1:5000`), và `BIOLAB_BROWSER_PATH` nếu cần binary khác. Suite chạy lần lượt shell regression, hành, quang hợp và nghiệm thu chạm/bàn phím ba lab; ảnh ở `test-results/` được ignore.
 
+## Phase 4 — thực hành theo khối lớp
+
+Preview phiên này: http://127.0.0.1:5036/#/experiments (loopback, MongoDB development; không deploy). Đăng ký tài khoản giả danh để lưu/tiếp tục thực hành; không có tài khoản sản phẩm mặc định.
+
+Thư viện `/#/experiments` có tìm kiếm không dấu và bộ lọc tất cả/6/7/8/9. Thẻ có hình tự vẽ, chủ đề, độ khó, thời lượng học dự kiến và nút bắt đầu; student có trạng thái/tiếp tục/xem kết quả của lượt gần nhất từng lab. Thời lượng chỉ ước tính trải nghiệm học, không phải thời gian hiện tượng sinh học.
+
+- Khối6: biểu bì hành (v1 gốc), `protist-observation`, `cell-comparison`. Với hai lab mới, chọn mẫu→lam→lamen→kính; lấy nét10× rồi40×, ghi đủ hai mẫu theo thứ tự tùy chọn.
+- Khối7: quang hợp và nảy mầm (v1 gốc), `stem-water-transport`. Đặt hai cành, chỉ thử nghiệm thêm màu, bắt đầu/tiến hai mốc, dùng kéo trên từng cốc để so sánh lát cắt.
+- Khối8: `starch-digestion` dùng hai ống tinh bột, đối chứng thêm nước/thử nghiệm amylase, chọn điều kiện nhiệt, ủ rồi thử iodine; `lung-ventilation` lắp 3 bộ phận, đóng kín/kéo/đẩy màng và so sánh bình hở.
+- Khối9: `mitosis-model` nhân đôi trước nguyên phân, xếp 4 NST kép/gắn thoi, phân li rồi chia tế bào; `dna-complement` chọn nucleotide và ghép vị trí bất kỳ theo A–T/G–C, hai mạch ngược chiều.
+
+Mọi lab có quy trình sai/feedback tiếng Việt và reducer JS/Python thuần; guest reset tạo state mới, student tạo attempt mới giữ lượt cũ. [Nguồn, audit và giới hạn giáo dục](docs/workflow/PHASE04_AUDIT.md); [spec từng nhóm](docs/specs/experiments/README.md). Hai mô hình khối 8 là kiến thức bổ trợ, không gắn nhãn bài thực hành bắt buộc. Tất cả hình/dữ liệu minh họa, chờ giáo viên thẩm định.
+
+Seed `data/experiments.json` vẫn 8 field như Phase 3; `data/experiment_content.json` bổ sung metadata API, không sửa record seed v1 cũ. BSON state/action whitelist cần migration additive strict; ba nhánh v1 cũ giữ nguyên. Maintenance chạy chủ động, seed lại no-op, không tự chạy trong startup/build. DB Phase 3 hiện hữu chạy `python -m scripts.migrate_phase04_validators` trước `python -m scripts.create_indexes` và `python -m scripts.seed_database`; chỉ dùng development/test đã cấp. Fresh DB chạy create_indexes trước để tạo schema mới, rồi migration là no-op. Schema/policy không phải bản đã biết sẽ bị chặn, không tự ghi đè. Xem [kế hoạch migration](docs/specs/04-DATABASE.md). D25 mở rộng ngoại lệ D23 cho Phase 4 local/exact DB test `biolab_test_p03_20261129`; app/seed chỉ `biolab_dev`, opt-in và guard giữ nguyên. Không cấp quyền mới/production/hosted.
+
+Kiểm thử local (cần Playwright/Chrome sẵn có theo hướng dẫn ở trên):
+
+```powershell
+./.venv/Scripts/python.exe -m pytest tests/python -q -p no:cacheprovider
+npm.cmd test
+npm.cmd run build:vendor
+node tests/e2e/run-phase02.mjs
+node tests/e2e/phase04.mjs
+node tests/e2e/library04.mjs
+```
+
+Gate lưu trữ: `python -m pytest tests/python --atlas-integration -q -p no:cacheprovider` cùng credential/guard test đã cấp; [kiểm thử Phase 4](tests/e2e/phase04.md) ghi kết quả thực tế, không coi SKIP là PASS. Browser persistence chạy `node tests/e2e/persistence04.mjs` vào server local cấu hình DB test; chỉ dùng tài khoản giả danh/fixture, không dữ liệu trẻ em thật.
+
 ## Kiểm chứng nền tảng Phase 01
 
 Phase 3 local: D22 cho hoãn Vercel; D23 cho dùng credential development hiện có có quyền rộng hơn trong đúng phiên local, với test chỉ ghi `biolab_test_p03_20261129` và app/seed chỉ ghi `biolab_dev`. `BIOLAB_LOCAL_TEST_CREDENTIAL_EXCEPTION=true` chỉ áp dụng local/exact test DB, vẫn chặn production và hosted; mặc định strict credential isolation. P03-01 đã PASS Atlas gate. P03-01a đã khởi tạo bốn collections `users`, `experiments`, `attempts`, `action_logs` cùng strict BSON validators/indexes và ba records thí nghiệm trên development hiện có.
 
-Maintenance chủ động từ thư mục gốc: `python -m scripts.create_indexes` rồi `python -m scripts.seed_database`, dùng các Environment Variables đúng development/test. Script chạy lại không đổi `_id` hoặc ghi đè catalog/version, conflict cần xử lý rõ ràng; không drop/reset hoặc tự chạy lúc startup/build. Integration schema: `python -m pytest tests/python/test_database_schema.py --atlas-integration -q`. Không commit URI hoặc truyền URI trên command line.
+Maintenance chủ động từ thư mục gốc: DB Phase 3 hiện hữu chạy migration Phase 4 ở trên trước, sau đó `python -m scripts.create_indexes` rồi `python -m scripts.seed_database`, dùng các Environment Variables đúng development/test. Script chạy lại không đổi `_id` hoặc ghi đè catalog/version, conflict cần xử lý rõ ràng; không drop/reset hoặc tự chạy lúc startup/build. Integration schema: `python -m pytest tests/python/test_database_schema.py --atlas-integration -q`. Không commit URI hoặc truyền URI trên command line.
 
 Catalog đọc repository và giữ canonical fallback cho metadata công khai khi mạng DB lỗi. Khi không có URI/secret, guest/catalog vẫn chạy offline; UI tài khoản vô hiệu, không có signed session ghi được. `GET /api/health` là liveness; `GET /api/ready` trả `200 {"status":"ready"}` sau ping bounded hoặc `503 STORAGE_UNAVAILABLE` an toàn, không tiết lộ cấu hình DB. Tiến độ/điểm private luôn lấy Atlas, không fallback sang state local.
 
@@ -104,7 +132,7 @@ Từ thư mục gốc, chạy `python -m scripts.create_indexes`, `python -m scr
 
 Mở `/#/register`, tạo tài khoản học sinh giả danh, chọn thí nghiệm để tạo lượt mới. Trang `/#/student` có lịch sử/filter/phân trang; link Tiếp tục/Xem kết quả dùng `/#/lab/<slug>/attempt/<24hex-id>`. Reload lấy snapshot server, không gửi lại action cũ. Hoàn thành xem điểm quy trình `max(0,100−5×số lỗi quy trình)`; malformed/replay không phạt điểm. Lượt completed chỉ xem; Tạo lượt thực hành mới giữ lịch sử cũ.
 
-Nếu action timeout/lỗi mạng, dùng nút thử lại để gửi đúng seq/action đang chờ; khi409 UI lấy trạng thái mới và chờ chọn thao tác tiếp. Nếu tạo lượt mới chưa xác nhận, kiểm tra lịch sử trước khi tạo tiếp; client không tự retry POST tạo attempt. Guest không gửi attempt API và không nhập lịch sử guest sau đăng nhập. Giáo viên dùng CLI ở trên, có trang vai trò riêng; chưa có chức năng Phase4.
+Nếu action timeout/lỗi mạng, dùng nút thử lại để gửi đúng seq/action đang chờ; khi409 UI lấy trạng thái mới và chờ chọn thao tác tiếp. Nếu tạo lượt mới chưa xác nhận, kiểm tra lịch sử trước khi tạo tiếp; client không tự retry POST tạo attempt. Guest không gửi attempt API và không nhập lịch sử guest sau đăng nhập. Giáo viên dùng CLI ở trên, có trang vai trò riêng; các chức năng LMS vẫn DEFERRED theo định hướng Phase 4 mới.
 
 Kiểm thử đầy đủ Atlas: `python -m pytest tests/python --atlas-integration -q -p no:cacheprovider --basetemp=.cache/pytest-<fresh-run>`. Cấp BIOLAB_TEST_* và D23 local opt-in nếu dùng ngoại lệ đã duyệt. `npm test`, `npm run build:vendor`; browser chạy `node tests/e2e/run-phase02.mjs`, `node tests/e2e/auth.mjs`, `node tests/e2e/phase03.mjs` theo môi trường test mô tả trong evidence. Chưa nghiệm thu Vercel, shared rate-limit/multi-instance hay nội dung dùng với lớp thật.
 
@@ -118,7 +146,7 @@ Kiểm tra dependency, triển khai và kiểm thử lần lượt, cập nhật
 
 ## Lộ trình và trạng thái tài liệu
 
-Giữ sáu phase chính; 31 coding tasks bắt buộc, 2 optional. Trạng thái thực tế và integration gate ở [STATUS](docs/workflow/STATUS.md). [DOC-ARCH-01](docs/tasks/DOC-ARCH-01-architecture-docs.md) đã hoàn thành riêng về tài liệu. [P01-04](docs/tasks/P01-04-platform-probe.md) kiểm chứng Vercel/Atlas sớm; [P03-01a](docs/tasks/P03-01a-schema-index-seed.md) schema/index/seed; [P03-01b](docs/tasks/P03-01b-repositories.md) repositories. [P06-02](docs/tasks/P06-02-vercel-deployment.md) kiểm tra deployment và Atlas persistence.
+Phase 4 đã thay bằng 8 task mở rộng lab; các phase khác chưa được giao trong phiên này, LLM/Mendel vẫn OPTIONAL. Trạng thái thực tế và integration gate ở [STATUS](docs/workflow/STATUS.md). [DOC-ARCH-01](docs/tasks/DOC-ARCH-01-architecture-docs.md) đã hoàn thành riêng về tài liệu. [P01-04](docs/tasks/P01-04-platform-probe.md) kiểm chứng Vercel/Atlas sớm; [P03-01a](docs/tasks/P03-01a-schema-index-seed.md) schema/index/seed; [P03-01b](docs/tasks/P03-01b-repositories.md) repositories. [P06-02](docs/tasks/P06-02-vercel-deployment.md) kiểm tra deployment và Atlas persistence.
 
 Cây mục tiêu ở spec kiến trúc được tạo dần theo task. Thư mục ban đầu chưa có Git metadata; phiên triển khai này không tự tạo remote, commit hoặc push.
 

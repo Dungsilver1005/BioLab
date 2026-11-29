@@ -76,6 +76,60 @@ SCHEMAS['action_logs']['oneOf'] = [
     {'properties': {'action_type': {'enum': [action]}, 'params': params}}
     for action, params in ACTION_PARAMS.items()
 ]
+
+# Freeze the exact Phase3 validators for an explicit, guarded additive migration.
+# Never broaden or rewrite any of the three original v1 state branches.
+LEGACY_SCHEMAS = deepcopy(SCHEMAS)
+def unique_array(items, maximum):
+    return array(items, maximum) | {'uniqueItems': True}
+
+
+def specimen_data(samples):
+    return obj({'sample': {'bsonType': ['string', 'null'], 'enum': [None, *samples]},
+        'covered': BOOL, 'mounted': BOOL, 'objective': {'bsonType': 'int', 'enum': [10, 40]},
+        'focused': BOOL, 'observed': unique_array({'enum': samples}, 2), 'step': integer(0, 7)})
+
+
+CUP = obj({'stem': BOOL, 'dye': {'enum': ['clear', 'red', 'blue']}})
+TUBE = obj({'starch': BOOL, 'additive': {'bsonType': ['string', 'null'], 'enum': [None, 'water', 'amylase']},
+    'iodine': BOOL, 'color': {'bsonType': ['string', 'null'], 'enum': [None, 'amber', 'blue_black']}})
+EXTENSION_DATA = {
+    'protist-observation': specimen_data(['euglena', 'paramecium']),
+    'cell-comparison': specimen_data(['leaf', 'animal']),
+    'stem-water-transport': obj({'cups': obj({'control': CUP, 'test': CUP}), 'started': BOOL,
+        'elapsed': integer(0, 2), 'observed': unique_array({'enum': ['control', 'test']}, 2), 'step': integer(0, 5)}),
+    'starch-digestion': obj({'tubes': obj({'control': TUBE, 'test': TUBE}),
+        'temperature': {'enum': ['cold', 'warm', 'boiled']}, 'incubated': BOOL, 'step': integer(0, 6)}),
+    'lung-ventilation': obj({'parts': unique_array({'enum': ['tube', 'balloons', 'membrane']}, 3),
+        'sealed': BOOL, 'diaphragm': {'enum': ['rest', 'down', 'up']},
+        'air': {'enum': ['rest', 'still', 'in', 'out']},
+        'observed': unique_array({'enum': ['down', 'up']}, 2), 'step': integer(0, 5)}),
+    'mitosis-model': obj({'duplicated': BOOL, 'aligned': unique_array(integer(1, 4), 4),
+        'spindle': BOOL, 'separated': BOOL, 'daughter_cells': {'bsonType': 'int', 'enum': [0, 2]}, 'step': integer(0, 5)}),
+    'dna-complement': obj({'template': array({'enum': ['A', 'T', 'G', 'C']}, 6, 6) | {'enum': [['A', 'T', 'G', 'C', 'C', 'A']]},
+        'pairs': array({'bsonType': ['string', 'null'], 'enum': [None, 'A', 'T', 'G', 'C']}, 6, 6), 'step': integer(0, 5)}),
+}
+STATE['oneOf'].extend(obj({'experiment_id': {'enum': [slug]}, 'version': {'bsonType': 'int', 'enum': [1]},
+    'status': STATUS, 'data': data}) for slug, data in EXTENSION_DATA.items())
+DATA.update(EXTENSION_DATA)
+SLUGS.extend(EXTENSION_DATA)
+ACTION_PARAMS['use_tool'] = obj({
+    'tool': {'enum': ['forceps', 'onion_sample', 'dropper', 'coverslip', 'prepared_slide',
+        'euglena_sample', 'paramecium_sample', 'leaf_sample', 'animal_sample', 'water',
+        'celery', 'dye_red', 'dye_blue', 'scissors', 'starch', 'amylase', 'iodine',
+        'tube', 'balloons', 'membrane', 'chromosome_1', 'chromosome_2', 'chromosome_3', 'chromosome_4', 'spindle', 'A', 'T', 'G', 'C']},
+    'target': {'enum': ['onion', 'slide', 'microscope', 'control', 'test', 'chamber', 'equator', 'cell',
+        'position_1', 'position_2', 'position_3', 'position_4', 'position_5', 'position_6']}})
+ACTION_PARAMS.update({
+    'advance_time': obj({}), 'incubate': obj({}), 'duplicate': obj({}), 'separate': obj({}), 'divide': obj({}),
+    'set_temperature': obj({'value': {'enum': ['cold', 'warm', 'boiled']}}),
+    'set_seal': obj({'sealed': BOOL}), 'move_diaphragm': obj({'direction': {'enum': ['down', 'up']}}),
+})
+SCHEMAS['action_logs']['properties']['action_type'] = text(64, enum=list(ACTION_PARAMS))
+SCHEMAS['action_logs']['oneOf'] = [
+    {'properties': {'action_type': {'enum': [action]}, 'params': params}}
+    for action, params in ACTION_PARAMS.items()
+]
 INDEXES = {
     'users': [('users_username_uq', [('username', 1)], True)],
     'experiments': [('experiments_slug_uq', [('slug', 1)], True)],

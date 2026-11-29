@@ -2,6 +2,12 @@ import { microscope } from './microscope.js';
 import { photosynthesis } from './photosynthesis.js';
 import { germination } from './germination.js';
 import { clone, fail } from './common.js';
+import { specimenModule } from './specimen.js';
+import { waterTransport } from './water-transport.js';
+import { digestion } from './digestion.js';
+import { ventilation } from './ventilation.js';
+import { mitosis } from './mitosis.js';
+import { dna } from './dna.js';
 export { clone, fail, exact, actionShape, result } from './common.js';
 
 // Domain registry: no DOM, HTTP, clock or score belongs in a reducer.
@@ -32,3 +38,10 @@ export function reduce(state, action) {
 registerExperiment('onion-epidermis', 1, microscope);
 registerExperiment('photosynthesis-light', 1, photosynthesis);
 registerExperiment('seed-germination', 1, germination);
+registerExperiment('protist-observation', 1, specimenModule(['euglena', 'paramecium']));
+registerExperiment('cell-comparison', 1, specimenModule(['leaf', 'animal']));
+registerExperiment('stem-water-transport', 1, waterTransport);
+registerExperiment('starch-digestion', 1, digestion);
+registerExperiment('lung-ventilation', 1, ventilation);
+registerExperiment('mitosis-model', 1, mitosis);
+registerExperiment('dna-complement', 1, dna);

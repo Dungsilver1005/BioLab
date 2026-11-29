@@ -7,7 +7,8 @@ import pytest
 from backend.simulation import SimulationError
 from backend.simulation.engine import initial_state, reduce, lookup
 
-SUPPORTED = ('onion-epidermis', 'photosynthesis-light', 'seed-germination')
+from backend.routes.catalog import CANONICAL
+SUPPORTED = tuple(CANONICAL)
 FIXTURES = Path(__file__).resolve().parents[1] / 'fixtures' / 'simulation'
 CASES = [case for slug in SUPPORTED for case in json.loads((FIXTURES / (slug + '.json')).read_text(encoding='utf-8'))]
 
@@ -56,4 +57,5 @@ def test_registry_covers_every_shared_fixture_and_canonical_id():
     from backend.routes.catalog import CANONICAL
     assert set(SUPPORTED) == set(CANONICAL) == {path.stem for path in FIXTURES.glob('*.json')}
     assert set(REGISTRY) == {(slug, 1) for slug in SUPPORTED}
-    assert len(CASES) == 12
+    assert len([case for case in CASES if case['experiment_id'] in (
+        'onion-epidermis', 'photosynthesis-light', 'seed-germination')]) == 12

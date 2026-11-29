@@ -1,0 +1,143 @@
+{
+  "experiments": [
+    {
+      "id": "onion-epidermis",
+      "version": 1,
+      "title": "Quan sát tế bào biểu bì hành",
+      "grade": 6,
+      "description": "Làm quen với tiêu bản và kính hiển vi để quan sát hình dạng, thành tế bào. Hình ảnh là sơ đồ mô phỏng minh họa.",
+      "objectives": [
+        "Hiểu quy trình tạo tiêu bản biểu bì hành đơn giản.",
+        "Sử dụng vật kính từ thấp lên cao và lấy nét phù hợp.",
+        "Nhận biết hình dạng gần chữ nhật và thành tế bào; không khẳng định luôn thấy nhân trên tiêu bản không nhuộm."
+      ],
+      "tools": [
+        "Củ hành",
+        "Kẹp lấy mẫu",
+        "Lam kính",
+        "Ống nhỏ nước",
+        "Lamen",
+        "Kính hiển vi"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Lấy mẫu",
+          "instruction": "Dùng kẹp lấy một lớp biểu bì hành mỏng."
+        },
+        {
+          "position": 2,
+          "title": "Đặt mẫu",
+          "instruction": "Đặt mẫu biểu bì lên lam kính."
+        },
+        {
+          "position": 3,
+          "title": "Nhỏ nước",
+          "instruction": "Nhỏ nước lên mẫu trên lam kính."
+        },
+        {
+          "position": 4,
+          "title": "Đặt lamen",
+          "instruction": "Đặt lamen phủ lên mẫu để tạo tiêu bản."
+        },
+        {
+          "position": 5,
+          "title": "Đưa lên kính",
+          "instruction": "Đặt tiêu bản lên kính hiển vi, bắt đầu với vật kính 4×."
+        },
+        {
+          "position": 6,
+          "title": "Lấy nét và quan sát",
+          "instruction": "Lấy nét ở 4× trước khi tăng lần lượt lên 10× và 40×; dùng chỉnh tinh ở vật kính cao. Quan sát thành tế bào và hình dạng trên sơ đồ minh họa."
+        }
+      ]
+    },
+    {
+      "id": "photosynthesis-light",
+      "version": 1,
+      "title": "Ảnh hưởng ánh sáng đến quang hợp",
+      "grade": 7,
+      "description": "Thay đổi ánh sáng, giữ CO₂ ổn định và so sánh chỉ số quang hợp tương đối. Dữ liệu mô phỏng minh họa, không phải số đo thực nghiệm.",
+      "objectives": [
+        "Xác định biến độc lập và giữ các điều kiện khác ổn định.",
+        "Quan sát xu hướng ảnh hưởng của ánh sáng và yếu tố giới hạn.",
+        "Phân biệt chỉ số mô phỏng với tốc độ quang hợp thực nghiệm."
+      ],
+      "tools": [
+        "Cây thủy sinh minh họa",
+        "Bình nước",
+        "Đèn điều chỉnh ánh sáng",
+        "Bộ điều chỉnh CO₂",
+        "Bảng ghi lần thử"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Chọn điều kiện",
+          "instruction": "Giữ CO₂ ở mức 100 khi nghiên cứu ảnh hưởng của ánh sáng."
+        },
+        {
+          "position": 2,
+          "title": "Chạy từng lần thử",
+          "instruction": "Lần lượt chọn ánh sáng 0, 50 và 100; chạy và ghi lại mỗi lần thử với CO₂ giữ nguyên."
+        },
+        {
+          "position": 3,
+          "title": "So sánh",
+          "instruction": "So sánh các lần thử cùng CO₂ trong bảng. Chỉ kết quả đã chạy mới là dữ liệu được ghi; bọt khí chỉ mang tính tượng trưng."
+        },
+        {
+          "position": 4,
+          "title": "Rút ra nhận xét",
+          "instruction": "Nhận xét xu hướng theo ánh sáng và vai trò yếu tố giới hạn. Có tối đa 10 lần thử; đây là chỉ số tương đối mô phỏng minh họa."
+        }
+      ]
+    },
+    {
+      "id": "seed-germination",
+      "version": 1,
+      "title": "Điều kiện nảy mầm",
+      "grade": 7,
+      "description": "Thiết kế đối chứng với hai khay, mỗi khay 10 hạt; thay đổi đúng một yếu tố và theo dõi ngày 0–5 bằng số liệu giả lập minh họa.",
+      "objectives": [
+        "Thiết lập khay đối chứng và chỉ thay đổi một biến ở khay thử nghiệm.",
+        "Theo dõi vai trò của nước, nhiệt độ phù hợp và oxy trong mô hình.",
+        "So sánh diễn biến theo thời gian; không coi ánh sáng là điều kiện bắt buộc chung cho mọi loài."
+      ],
+      "tools": [
+        "Hai khay, mỗi khay 10 hạt",
+        "Nước",
+        "Bộ chọn nhiệt độ",
+        "Bộ điều chỉnh oxy",
+        "Bảng theo dõi theo ngày"
+      ],
+      "steps": [
+        {
+          "position": 1,
+          "title": "Chuẩn bị đối chứng",
+          "instruction": "Đặt khay đối chứng có nước, nhiệt độ phù hợp và đủ oxy."
+        },
+        {
+          "position": 2,
+          "title": "Thay đổi một yếu tố",
+          "instruction": "Ở khay thử nghiệm, chỉ thay đổi đúng một yếu tố: nước, nhiệt độ hoặc oxy so với đối chứng."
+        },
+        {
+          "position": 3,
+          "title": "Bắt đầu theo dõi",
+          "instruction": "Bắt đầu mô phỏng; cấu hình hai khay được giữ cố định sau bước này."
+        },
+        {
+          "position": 4,
+          "title": "Theo dõi từng ngày",
+          "instruction": "Tiến từng ngày từ 0 đến 5, đọc số hạt nảy mầm của hai khay trong bảng."
+        },
+        {
+          "position": 5,
+          "title": "So sánh và nhận xét",
+          "instruction": "Sau ngày 5, so sánh khay thử nghiệm với đối chứng. Số liệu là giả lập minh họa, không dự đoán mọi hạt ngoài đời."
+        }
+      ]
+    }
+  ]
+}

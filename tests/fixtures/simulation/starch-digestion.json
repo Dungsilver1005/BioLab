@@ -1,0 +1,2015 @@
+[
+  {
+    "name": "warm iodine comparison from contract",
+    "experiment_id": "starch-digestion",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "amylase",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "STARCH_FIRST",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "INCUBATE_FIRST",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "PAIR_REQUIRED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "OBSERVE_FIRST",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_temperature",
+          "params": {
+            "value": 37
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "other"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {
+            "duration": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": [],
+            "target": "test"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_temperature",
+          "params": {
+            "value": "warm"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "starch",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "amylase",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "starch",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "water",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_temperature",
+          "params": {
+            "value": "cold"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "water",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "amber"
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TESTED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "amber"
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "amber"
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TESTED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "amber"
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "amber"
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 6
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "amber"
+                }
+              },
+              "temperature": "warm",
+              "incubated": true,
+              "step": 6
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "cold iodine comparison from contract",
+    "experiment_id": "starch-digestion",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "set_temperature",
+          "params": {
+            "value": "cold"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": false,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "starch",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": false,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "amylase",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "starch",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": false,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "water",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_temperature",
+          "params": {
+            "value": "cold"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "water",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TESTED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TESTED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 6
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "cold",
+              "incubated": true,
+              "step": 6
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "boiled iodine comparison from contract",
+    "experiment_id": "starch-digestion",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "set_temperature",
+          "params": {
+            "value": "boiled"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": false,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "starch",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": false,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "amylase",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "starch",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": false,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "water",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_temperature",
+          "params": {
+            "value": "cold"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "water",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TESTED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "iodine",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TESTED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 6
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "water",
+                  "iodine": true,
+                  "color": "blue_black"
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": true,
+                  "color": "blue_black"
+                }
+              },
+              "temperature": "boiled",
+              "incubated": true,
+              "step": 6
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "bad_pair iodine comparison from contract",
+    "experiment_id": "starch-digestion",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "starch",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "amylase",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": false,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "starch",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": null,
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "amylase",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "incubate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "PAIR_REQUIRED",
+          "state": {
+            "experiment_id": "starch-digestion",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "tubes": {
+                "control": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                },
+                "test": {
+                  "starch": true,
+                  "additive": "amylase",
+                  "iodine": false,
+                  "color": null
+                }
+              },
+              "temperature": "warm",
+              "incubated": false,
+              "step": 2
+            }
+          }
+        }
+      }
+    ]
+  }
+]

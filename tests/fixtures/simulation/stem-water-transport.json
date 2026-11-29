@@ -1,0 +1,1508 @@
+[
+  {
+    "name": "red independent water comparison",
+    "experiment_id": "stem-water-transport",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "START_FIRST",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": false,
+                  "dye": "clear"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "START_FIRST",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": false,
+                  "dye": "clear"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "OBSERVE_FIRST",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": false,
+                  "dye": "clear"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "CONTROL_REQUIRED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": false,
+                  "dye": "clear"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {
+            "minutes": 10
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "water",
+            "target": "test"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "celery",
+            "target": {}
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {
+            "extra": true
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": []
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dye_red",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": false,
+                  "dye": "red"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "celery",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "celery",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 0,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 0,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dye_blue",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 0,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WAIT_FIRST",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 0,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 1,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WAIT_FIRST",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 1,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TIME_LIMIT",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test",
+                "control"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test",
+                "control"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test",
+                "control"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test",
+                "control"
+              ],
+              "step": 5
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "blue independent water comparison",
+    "experiment_id": "stem-water-transport",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dye_blue",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": false,
+                  "dye": "blue"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "celery",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "celery",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 0,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 0,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dye_blue",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 0,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WAIT_FIRST",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 0,
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 1,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WAIT_FIRST",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 1,
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "TIME_LIMIT",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test",
+                "control"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "scissors",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test",
+                "control"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test",
+                "control"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "advance_time",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "blue"
+                }
+              },
+              "started": true,
+              "elapsed": 2,
+              "observed": [
+                "test",
+                "control"
+              ],
+              "step": 5
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "bad_control independent water comparison",
+    "experiment_id": "stem-water-transport",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dye_red",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": false,
+                  "dye": "red"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "celery",
+            "target": "test"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": false,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "celery",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "clear"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "dye_red",
+            "target": "control"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "red"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "start",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "CONTROL_REQUIRED",
+          "state": {
+            "experiment_id": "stem-water-transport",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "cups": {
+                "control": {
+                  "stem": true,
+                  "dye": "red"
+                },
+                "test": {
+                  "stem": true,
+                  "dye": "red"
+                }
+              },
+              "started": false,
+              "elapsed": 0,
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      }
+    ]
+  }
+]

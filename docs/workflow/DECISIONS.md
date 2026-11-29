@@ -56,3 +56,9 @@ Các mặc định dưới đây được đề xuất để các phiên Codex k
 | D14 | 8 tuần dự kiến, 28 task chính + 2 tùy chọn; task DONE cần AC/test thật | Không nạp cả phase vào context; tách fix tasks nếu phát sinh |
 
 Khi thay đổi: bổ sung ID/date, lý do, các file/spec/task/test bị ảnh hưởng, trạng thái `PROPOSED` hoặc `APPROVED` (chỉ người dùng phê duyệt). Không tự coi đề xuất là đã duyệt. Ưu tiên contract ổn định, không tự tăng scope.
+
+## D24 / 2026-11-29 — APPROVED, yêu cầu Phase 4 mới
+Người dùng thay Phase4 LMS bằng 7 lab mới, tổng đúng 10 lab cho khối 6–9. LMS cũ DEFERRED và giữ archive. Triển khai local lần lượt P04-01–08 trong phiên; giữ stack/3 lab v1, API attempts/score/transaction, không production/deploy/commit/push. P01-04 Vercel vẫn BLOCKED; yêu cầu local này không nghiệm thu Vercel. Chọn 7 lab và additive metadata theo PHASE04_AUDIT; không mở rộng OPTIONAL Mendel/Phase5–7.
+
+## D25 / 2026-11-29 — APPROVED, trả lời người dùng trong phiên Phase 4
+Mở rộng D23 cho Phase4 local: dùng credential hiện có, test chỉ biolab_test_p03_20261129, app/seed chỉ biolab_dev, explicit opt-in và guard production/hosted giữ nguyên. Không đổi policy production, không cấp quyền rộng/network/resource mới. Gate Atlas thật vẫn bắt buộc.

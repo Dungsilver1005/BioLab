@@ -1,3 +1,5 @@
+> DEFERRED — yêu cầu đổi hướng Phase 4 ngày 2026-11-29. ID cũ thuộc namespace LMS; không thực hiện. Nội dung lịch sử bên dưới.
+
 # P04-05 — Dashboard giáo viên và chi tiết action logs
 
 ## 1. Mục tiêu và phụ thuộc

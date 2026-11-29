@@ -1,6 +1,6 @@
 # Roadmap và chỉ mục task BioLab
 
-Thời gian là dự kiến, không phải cam kết. Mỗi hàng là **một phiên Codex mới**, không giao toàn bộ phase. Chạy theo dependencies; optional không tự chạy. Sau từng phase chỉ chuyển nếu gate đạt. Trạng thái động ở [STATUS.md](STATUS.md).
+Thời gian là dự kiến, không phải cam kết. Có thể giao task hoặc phase; khi giao phase, thực hiện tuần tự theo AGENTS.md. Chạy theo dependencies; optional không tự chạy. Sau từng phase chỉ chuyển nếu gate đạt. Trạng thái động ở [STATUS.md](STATUS.md).
 
 ## Phase 01 — Giao diện và nền tảng (Tuần 1)
 
@@ -43,18 +43,22 @@ Gate: P03-07: auth, Python parity, attempt logs/score, resume; guest vẫn local
 | [P03-06](../tasks/P03-06-auth-ui.md) | Giao diện tài khoản và API client CSRF | P03-05 |
 | [P03-07](../tasks/P03-07-attempts-ui.md) | HttpTransport, resume và lịch sử thực hành | P03-06 |
 
-## Phase 04 — Hệ thống giáo dục (Tuần 5)
+## Phase 04 — Mở rộng phòng thí nghiệm
 
-Gate: P04-06: lớp, assignment, report, quiz, dashboard, CSV; MVP.
+Theo D24, thay Phase4 LMS; đủ 10 lab/4 khối. Làm lần lượt, checkpoint sau từng task; P04-08 là gate Atlas/browser/regression thật.
 
 | Task | Nhiệm vụ | Phụ thuộc |
 |---|---|---|
-| [P04-01](../tasks/P04-01-classrooms.md) | Quản lý lớp và tham gia lớp | P03-07 |
-| [P04-02](../tasks/P04-02-assignments.md) | Giao bài và gắn attempt với assignment | P04-01 |
-| [P04-03](../tasks/P04-03-lab-reports.md) | Báo cáo thực hành | P04-02 |
-| [P04-04](../tasks/P04-04-quiz.md) | Ngân hàng câu hỏi và chấm trắc nghiệm | P04-03 |
-| [P04-05](../tasks/P04-05-teacher-dashboard.md) | Dashboard giáo viên và chi tiết action logs | P04-04 |
-| [P04-06](../tasks/P04-06-csv-mvp-gate.md) | Xuất CSV và nghiệm thu MVP giáo dục | P04-05 |
+| [P04-01](../tasks/P04-01-audit.md) | Audit hệ thống và thiết kế danh sách thí nghiệm | P03-07 |
+| [P04-02](../tasks/P04-02-shared-components.md) | Mở rộng component và Simulation Engine | P04-01 |
+| [P04-03](../tasks/P04-03-grade06.md) | Hoàn thiện thí nghiệm khối 6 | P04-02 |
+| [P04-04](../tasks/P04-04-grade07.md) | Hoàn thiện thí nghiệm khối 7 | P04-03 |
+| [P04-05](../tasks/P04-05-grade08.md) | Hoàn thiện thí nghiệm khối 8 | P04-04 |
+| [P04-06](../tasks/P04-06-grade09.md) | Hoàn thiện thí nghiệm khối 9 | P04-05 |
+| [P04-07](../tasks/P04-07-library.md) | Experiment Library và bộ lọc theo khối lớp | P04-06 |
+| [P04-08](../tasks/P04-08-integration.md) | Database integration, regression testing và nghiệm thu | P04-07 |
+
+Phase4 LMS cũ: **DEFERRED**, tài liệu ở [archive/lms](../tasks/archive/lms/). ID cũ dùng tiền tố LMS khi ghi STATUS để tránh nhầm P04 mới. Không phục hồi/xóa các file task khác đã bị xóa trước phiên.
 
 ## Phase 05 — 3D và trợ lý (Tuần 6–7)
 
@@ -62,7 +66,7 @@ Gate: P05-02: viewer + rule-based; P05-03 tùy chọn, không chặn Phase 06.
 
 | Task | Nhiệm vụ | Phụ thuộc |
 |---|---|---|
-| [P05-01](../tasks/P05-01-plant-cell-3d.md) | Viewer tế bào thực vật 3D và Blender workflow | P04-06 |
+| [P05-01](../tasks/P05-01-plant-cell-3d.md) | Viewer tế bào thực vật 3D và Blender workflow | P04-08 |
 | [P05-02](../tasks/P05-02-rule-assistant.md) | Trợ lý rule-based theo ngữ cảnh | P05-01 |
 | [P05-03](../tasks/P05-03-llm-optional.md) | LLM API có kiểm soát (tùy chọn) | P05-02 |
 
@@ -84,6 +88,6 @@ Gate: P07-01: chỉ lập spec/task Mendel khi được duyệt.
 |---|---|---|
 | [P07-01](../tasks/P07-01-genetics-plan.md) | Đặc tả chi tiết Mendel và chia task mở rộng | P06-03 |
 
-## Task tài liệu và số lượng
+## Phạm vi hiện hành
 
-Sáu phase coding chính gồm 31 task bắt buộc; 2 optional (LLM/Mendel) chỉ làm khi duyệt. [DOC-ARCH-01](../tasks/DOC-ARCH-01-architecture-docs.md) là task cập nhật tài liệu riêng, không triển khai phase và không tính vào 31 task. Không task coding DONE tại lần audit 2026-11-29; không cần migration task cho phần mềm cũ chưa tồn tại. Các task mới đi tuần tự, không giao cả nhóm cho một phiên.
+Phase4 có 8 task bắt buộc theo bảng trên. Phase5–7 chưa được giao, các task OPTIONAL giữ nguyên; số lượng roadmap cũ không còn áp dụng cho Phase4 mới. DOC-ARCH-01 là task tài liệu đã hoàn tất.

@@ -1,3 +1,5 @@
+> DEFERRED — yêu cầu đổi hướng Phase 4 ngày 2026-11-29. ID cũ thuộc namespace LMS; không thực hiện. Nội dung lịch sử bên dưới.
+
 # P04-02 — Giao bài và gắn attempt với assignment
 
 ## 1. Mục tiêu và phụ thuộc

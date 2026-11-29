@@ -1,0 +1,1263 @@
+[
+  {
+    "name": "chromosomes preconditions strict schema division",
+    "experiment_id": "mitosis-model",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_1",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "DUPLICATE_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": false,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "DUPLICATE_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": false,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "divide",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "SEPARATE_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": false,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "spindle",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WRONG_TOOL_TARGET",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": false,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_5",
+            "target": "cell"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "duplicate",
+          "params": {
+            "times": 2
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {
+            "extra": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "duplicate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "duplicate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_SET",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALIGN_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_1",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_1",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_2",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_2",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_3",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_3",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_4",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_4",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "SPINDLE_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "spindle",
+            "target": "cell"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 0,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_SET",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 0,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_1",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 0,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "divide",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 2,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "duplicate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 2,
+              "step": 5
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "reverse chromosome and spindle order",
+    "experiment_id": "mitosis-model",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_1",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "DUPLICATE_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": false,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "DUPLICATE_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": false,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "divide",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "SEPARATE_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": false,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "spindle",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "WRONG_TOOL_TARGET",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": false,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_5",
+            "target": "cell"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "duplicate",
+          "params": {
+            "times": 2
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {
+            "extra": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "duplicate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "duplicate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_SET",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALIGN_FIRST",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [],
+              "spindle": false,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "spindle",
+            "target": "cell"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_4",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_4",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_3",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_3",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_2",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_2",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_1",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_1",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "spindle": true,
+              "separated": false,
+              "daughter_cells": 0,
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 0,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "separate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_SET",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 0,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "chromosome_1",
+            "target": "equator"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "LOCKED",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 0,
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "divide",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 2,
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "duplicate",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "mitosis-model",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "duplicated": true,
+              "aligned": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "spindle": true,
+              "separated": true,
+              "daughter_cells": 2,
+              "step": 5
+            }
+          }
+        }
+      }
+    ]
+  }
+]

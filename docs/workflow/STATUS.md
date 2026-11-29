@@ -31,16 +31,26 @@ Ngoại lệ D23 (user duyệt 2026-11-29): credential hiện có được dùng
 | P03-05 | DONE | P03-04 | Attempts Atlas12 PASS; full Python+Atlas161 PASS/no skips; JS26 PASS; rollback/concurrency/lost commit verified |
 | P03-06 | DONE | P03-05 | JS29 PASS; Python136 PASS + Atlas auth/app38 PASS; Chrome student/teacher/reload/logout/320 PASS |
 | P03-07 | DONE | P03-06 | JS34 + full Python/Atlas161 PASS/no skips; auth/Phase2/Phase3 Chrome PASS; dev5021 ready, 4 collections/index/validator verified |
-| P04-01 | READY | P03-07 | Đủ dependency; ngoài phạm vi đã giao, KHÔNG triển khai |
-| P04-02 | TODO | P04-01 | — |
-| P04-03 | TODO | P04-02 | — |
-| P04-04 | TODO | P04-03 | — |
-| P04-05 | TODO | P04-04 | — |
-| P04-06 | TODO | P04-05 | — |
-| P05-01 | TODO | P04-06 | — |
+| P04-01 | DONE | P03-07 | Audit/nguồn/roadmap8; baseline Python136 PASS+25SKIP/JS34 PASS |
+| P04-02 | DONE | P04-01 | workbench nguồn/đích + feedback tiếng Việt; JS34 PASS, Python baseline136 PASS; browser component tại P04-03 |
+| P04-03 | DONE | P04-02 | Hai lab khối6: Python142 PASS+25 Atlas SKIP; JS40 PASS; Chrome drag/keyboard/touch/reset/320 PASS, ảnh đã xem; Atlas gate P04-08 |
+| P04-04 | DONE | P04-03 | Lab vận chuyển nước: Python146 PASS+25 Atlas SKIP; JS44 PASS; Chrome keyboard/touch/reset/320 PASS, ảnh đã xem; Atlas gate P04-08 |
+| P04-05 | DONE | P04-04 | Hai lab khối8: Python154 PASS+25 Atlas SKIP; JS52 PASS; Chrome wrong/conditions/keyboard/touch/reset/320 PASS; ảnh đã xem; Atlas gate P04-08 |
+| P04-06 | DONE | P04-05 | Hai lab khối9: Python160 PASS+25 Atlas SKIP; JS58 PASS; Chrome sources/keyboard/touch/reset/320 PASS; ảnh đã xem; Atlas gate P04-08 |
+| P04-07 | DONE | P04-06 | Library10/khối6–9, metadata tách seed, student status UI: Python166 PASS+25 Atlas SKIP; JS60 PASS; library Chrome PASS; Phase2 suite4 PASS; build:vendor PASS |
+| P04-08 | DONE | P04-07 | Python+Atlas209 PASS/no skips; JS61 PASS; build/vendor/Chrome guest+auth+Phase3+7 persisted labs PASS; migration/seed dev+test no-op/legacy preserved; preview5036 |
+| LMS-P04-01 | DEFERRED | — | Task LMS cũ, archive/lms; không triển khai |
+| LMS-P04-02 | DEFERRED | — | Task LMS cũ, archive/lms; không triển khai |
+| LMS-P04-03 | DEFERRED | — | Task LMS cũ, archive/lms; không triển khai |
+| LMS-P04-04 | DEFERRED | — | Task LMS cũ, archive/lms; không triển khai |
+| LMS-P04-05 | DEFERRED | — | Task LMS cũ, archive/lms; không triển khai |
+| LMS-P04-06 | DEFERRED | — | Task LMS cũ, archive/lms; không triển khai |
+| P05-01 | READY | P04-08 | Đủ dependency; NGOÀI Phase4 đã giao, không triển khai; file task đang bị xóa sẵn, cần rà lại trước phiên sau |
 | P05-02 | TODO | P05-01 | — |
 | P05-03 | OPTIONAL | P05-02 | — |
 | P06-01 | TODO | P05-02 | — |
 | P06-02 | TODO | P06-01 | — |
 | P06-03 | TODO | P06-02 | — |
 | P07-01 | OPTIONAL | P06-03 | — |
+
+D24/D25 (2026-11-29): Phase4 local được giao; LMS cũ DEFERRED. Ngoại lệ D23 mở rộng Phase4 đúng DB test cũ, không production/hosted/deploy. P01-04 giữ BLOCKED.

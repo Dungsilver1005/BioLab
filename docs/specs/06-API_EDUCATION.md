@@ -1,5 +1,7 @@
 # REST API — chức năng giáo dục v1
 
+> DEFERRED theo D24: toàn bộ API LMS bên dưới là thiết kế tham khảo, chưa triển khai. Các ID P04 cũ trong tài liệu này thuộc namespace LMS-P04, không phải roadmap Phase4 mở rộng lab mới.
+
 Dùng quy ước JSON, CSRF, status/error của `05-API_CORE.md` phần A/C. Tất cả endpoint yêu cầu login và role tương ứng. Resource không thuộc scope trả 404, role sai 403. Field optional không bắt buộc trừ khi nêu. UI không thay thế server permission check. Tất cả document IDs/question_id là ObjectId serialize string theo API_CORE A; experiment_id vẫn slug; due_at/created_at/updated_at là UTC ISO với Z, không Extended JSON. Repository map BSON và DTO, input không nhận object filter/$ operators. Các list classrooms/members/assignments/progress/history dùng limit 1..100 (default20), offset >=0 (default0), trả kèm limit/offset; sort created_at DESC,id DESC (enrollment theo joined_at, progress theo student id tăng). UI có pagination, không cắt dữ liệu âm thầm.
 
 ## A. Lớp học (P04-01)

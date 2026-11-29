@@ -45,14 +45,14 @@ try {
   const outline = await page.locator('#search').evaluate((el) => getComputedStyle(el).outlineStyle);
   assert.notEqual(outline, 'none');
   await page.getByLabel('Tìm theo tên thí nghiệm').fill('te bao');
-  assert.equal(await page.locator('.experiment-card').count(), 1);
+  assert.equal(await page.locator('.experiment-card').count(), 2);
   await page.getByLabel('Khối lớp', { exact: true }).selectOption('7');
   assert.equal(await page.locator('.experiment-card').count(), 0);
   assert.ok(await page.getByRole('heading', { name: 'Chưa tìm thấy thí nghiệm' }).isVisible());
   await page.getByRole('button', { name: 'Xóa bộ lọc' }).click();
-  assert.equal(await page.locator('.experiment-card').count(), 3);
+  assert.equal(await page.locator('.experiment-card').count(), 10);
   await page.getByLabel('Khối lớp', { exact: true }).selectOption('7');
-  assert.equal(await page.locator('.experiment-card').count(), 2);
+  assert.equal(await page.locator('.experiment-card').count(), 3);
   await page.getByRole('button', { name: 'Xóa bộ lọc' }).click();
   await page.screenshot({ path: 'test-results/library-desktop.png', fullPage: true });
   console.log('PASS desktop home/library, search/grade/empty/reset, keyboard/focus/skip link');
@@ -102,7 +102,7 @@ try {
   await page.unroute('**/api/experiments');
   await page.getByRole('button', { name: 'Thử lại' }).click();
   await ready();
-  assert.equal(await page.locator('.experiment-card').count(), 3);
+  assert.equal(await page.locator('.experiment-card').count(), 10);
   console.log('PASS unknown route/ID, network error and retry');
 
   // A stale detail request must never overwrite a newer navigation.
@@ -115,7 +115,7 @@ try {
   await page.getByRole('link', { name: 'Thư viện thí nghiệm', exact: true }).click();
   await ready();
   await page.waitForTimeout(650);
-  assert.equal(await page.locator('.experiment-card').count(), 3);
+  assert.equal(await page.locator('.experiment-card').count(), 10);
   await page.unroute('**/api/experiments/onion-epidermis');
   assert.deepEqual(errors, []);
   console.log('PASS loading and navigation race; no unexpected console errors or page exceptions');

@@ -3,11 +3,22 @@ import { createLocalTransport } from './simulation/local-transport.js';
 import { mountMicroscope } from './views/microscope-view.js';
 import { mountPhotosynthesis } from './views/photosynthesis-view.js';
 import { mountGermination } from './views/germination-view.js';
+import { mountSpecimen } from './views/specimen-view.js';
+import { mountWater } from './views/water-view.js';
+import { mountDigestion, mountVentilation } from './views/physiology-view.js';
+import { mountMitosis, mountDna } from './views/genetics-view.js';
 
 export const simulatorRegistry = new Map();
 simulatorRegistry.set('onion-epidermis@1', mountMicroscope);
 simulatorRegistry.set('photosynthesis-light@1', mountPhotosynthesis);
 simulatorRegistry.set('seed-germination@1', mountGermination);
+simulatorRegistry.set('protist-observation@1', (container, context) => mountSpecimen(container, context, ['euglena', 'paramecium']));
+simulatorRegistry.set('cell-comparison@1', (container, context) => mountSpecimen(container, context, ['leaf', 'animal']));
+simulatorRegistry.set('stem-water-transport@1', mountWater);
+simulatorRegistry.set('starch-digestion@1', mountDigestion);
+simulatorRegistry.set('lung-ventilation@1', mountVentilation);
+simulatorRegistry.set('mitosis-model@1', mountMitosis);
+simulatorRegistry.set('dna-complement@1', mountDna);
 
 // View mount(container, {dispatch}) -> {render(snapshot), destroy()}.
 export function createLabController(container, record, { mount, transportFactory = createLocalTransport, onFeedback = () => {}, onBusy = () => {} }) {
@@ -108,6 +119,7 @@ export function mountLab(root, record, { transportFactory = createLocalTransport
 
 export function renderLab(record) {
   const text = escapeHtml;
+  const learning = record.principle ? `<section class="panel learning-content"><h2>Nguyên lý sinh học</h2><p>${text(record.principle)}</p><h2>Kết quả mong đợi</h2><p>${text(record.expected_result)}</p><h2>Giải thích hiện tượng</h2><p>${text(record.explanation)}</p><p class="small">${text(record.curriculum_alignment)} · Nội dung demo chờ giáo viên thẩm định.</p><details><summary>Nguồn tham khảo giáo dục</summary><ul>${record.source_urls.map((url)=>`<li><a href="${text(url)}" target="_blank" rel="noopener noreferrer">${text(new URL(url).hostname)}</a></li>`).join('')}</ul></details></section>` : '';
   return `<a class="back-link" href="#/experiments">Về thư viện thí nghiệm</a>
   <div class="lab-heading"><div><p class="eyebrow">SINH HỌC · KHỐI ${text(record.grade)}</p><h1 tabindex="-1">${text(record.title)}</h1><p>${text(record.description)}</p></div><span class="status-label">Đang phát triển</span></div>
   <div class="lab-layout"><div class="lab-primary">
@@ -115,5 +127,5 @@ export function renderLab(record) {
     <section class="panel simulation-panel" aria-labelledby="simulation-title"><h2 id="simulation-title">Không gian mô phỏng</h2><div class="simulation-placeholder">${experimentArt(record.id)}<h3>Phòng thực hành đang phát triển</h3><p>Bạn có thể đọc mục tiêu và hướng dẫn ngay bây giờ.<br>Thao tác mô phỏng sẽ được bổ sung sau.</p></div></section>
     <section class="panel"><h2>Tiến độ và phản hồi</h2><label for="lab-progress">Chưa bắt đầu thực hành</label><progress id="lab-progress" value="0" max="${record.steps.length}"></progress><p class="muted">Chưa có lượt thực hành hoặc kết quả mô phỏng.</p><button class="button button-light" disabled>Tạo lượt thực hành mới</button><p class="small">Chức năng này sẽ khả dụng khi mô phỏng được hoàn thiện.</p></section>
   </div><aside class="lab-guide"><section class="panel"><p class="eyebrow">TRƯỚC KHI BẮT ĐẦU</p><h2>Mục tiêu học tập</h2><ul class="objectives">${record.objectives.map((objective) => `<li>${text(objective)}</li>`).join('')}</ul><h2 class="guide-title">Hướng dẫn thực hành</h2><ol class="steps">${record.steps.map((step) => `<li><h3>${text(step.title)}</h3><p>${text(step.instruction)}</p></li>`).join('')}</ol></section></aside></div>
-  <aside class="notice">Hình ảnh và dữ liệu trong BioLab là mô phỏng minh họa, không phải số liệu thực nghiệm. Demo nội bộ · nội dung chưa được giáo viên thẩm định.</aside>`;
+  ${learning}<aside class="notice">Hình ảnh và dữ liệu trong BioLab là mô phỏng minh họa, không phải số liệu thực nghiệm. Demo nội bộ · nội dung chưa được giáo viên thẩm định.</aside>`;
 }

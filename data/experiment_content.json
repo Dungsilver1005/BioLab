@@ -1,0 +1,127 @@
+{
+  "onion-epidermis": {
+    "topic": "Tế bào và kính hiển vi",
+    "difficulty": "Cơ bản",
+    "duration_minutes": 10,
+    "curriculum_alignment": "Thực hành mô phỏng",
+    "principle": "Lớp biểu bì mỏng giúp ánh sáng truyền qua; tăng vật kính sau khi lấy nét ở mức thấp.",
+    "expected_result": "Quan sát hình gần chữ nhật và thành tế bào trên sơ đồ biểu bì hành.",
+    "explanation": "Thành tế bào góp phần tạo hình dạng. Tiêu bản không nhuộm không đảm bảo luôn thấy nhân; hình vẽ không phải ảnh thực nghiệm.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-khoa-hoc-tu-nhien.4492013783"
+    ]
+  },
+  "photosynthesis-light": {
+    "topic": "Quang hợp",
+    "difficulty": "Cơ bản",
+    "duration_minutes": 12,
+    "curriculum_alignment": "Mô phỏng kiến thức",
+    "principle": "Ánh sáng và CO₂ ảnh hưởng quang hợp; muốn so sánh ánh sáng cần giữ CO₂ cố định.",
+    "expected_result": "So sánh được ba lần thử 0/50/100 ánh sáng cùng CO₂=100 trong mô hình.",
+    "explanation": "Chỉ số tương đối và bọt khí là minh họa; yếu tố giới hạn làm xu hướng không đồng nghĩa tốc độ thực nghiệm.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/sgv-khoa-hoc-tu-nhien.4492015452"
+    ]
+  },
+  "seed-germination": {
+    "topic": "Sinh trưởng và nảy mầm",
+    "difficulty": "Vận dụng",
+    "duration_minutes": 15,
+    "curriculum_alignment": "Thực hành mô phỏng",
+    "principle": "Nước, nhiệt độ phù hợp và oxy ảnh hưởng nảy mầm. Hai khay chỉ khác đúng một điều kiện.",
+    "expected_result": "Theo dõi hai khay đến ngày mô phỏng 5 và so sánh số hạt.",
+    "explanation": "Bảng giả lập dùng cho đối chứng, không dự đoán mọi loài hạt; ánh sáng không phải yêu cầu bắt buộc chung.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/sgv-khoa-hoc-tu-nhien.4492015452"
+    ]
+  },
+  "protist-observation": {
+    "topic": "Đa dạng nguyên sinh vật",
+    "difficulty": "Cơ bản",
+    "duration_minutes": 12,
+    "curriculum_alignment": "Thực hành theo SGK, được mô phỏng",
+    "principle": "Tiêu bản mẫu nước có nguyên sinh vật được quan sát ở vật kính thấp trước khi tăng độ phóng đại.",
+    "expected_result": "Ghi hai mẫu ở 40× và phân biệt trùng roi xanh với trùng giày.",
+    "explanation": "Trùng roi xanh có roi, trùng giày có lông bơi; chuyển động và màu trong hình chỉ là sơ đồ minh họa.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-khoa-hoc-tu-nhien.4492013783"
+    ]
+  },
+  "cell-comparison": {
+    "topic": "Cấu trúc tế bào",
+    "difficulty": "Cơ bản",
+    "duration_minutes": 12,
+    "curriculum_alignment": "Mô phỏng kiến thức",
+    "principle": "Tế bào thực vật và động vật có cấu trúc chung và khác biệt; mô hình chọn tế bào lá có lục lạp.",
+    "expected_result": "Quan sát đủ mẫu lá và động vật, đối chiếu thành tế bào, màng, lục lạp và nhân.",
+    "explanation": "Mẫu động vật không có thành tế bào/lục lạp. Không suy rộng mọi tế bào thực vật đều có lục lạp; tương phản hình được tăng để minh họa.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-khoa-hoc-tu-nhien.4492013783",
+      "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+    ]
+  },
+  "stem-water-transport": {
+    "topic": "Trao đổi và vận chuyển nước",
+    "difficulty": "Vận dụng",
+    "duration_minutes": 15,
+    "curriculum_alignment": "Thực hành theo SGK, được mô phỏng",
+    "principle": "Nước và chất khoáng hòa tan được vận chuyển qua mạch gỗ. Màu hòa trong nước giúp theo dấu đường vận chuyển.",
+    "expected_result": "Sau hai mốc mô phỏng, lát cắt cành thử nghiệm có vùng mạch gỗ mang màu; đối chứng không nhuộm.",
+    "explanation": "Nước màu đi theo mạch dẫn, không làm mọi mô thân đổi màu đồng loạt. Mốc thời gian chỉ định tính, không dự báo tốc độ thật.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/sgv-khoa-hoc-tu-nhien.4492015452"
+    ]
+  },
+  "starch-digestion": {
+    "topic": "Tiêu hóa và enzyme",
+    "difficulty": "Vận dụng",
+    "duration_minutes": 15,
+    "curriculum_alignment": "Mô phỏng kiến thức mở rộng",
+    "principle": "Amylase phân giải tinh bột; hoạt tính phụ thuộc điều kiện nhiệt. Iodine giúp nhận biết tinh bột còn lại.",
+    "expected_result": "Ở điều kiện ấm mô hình: ống enzyme vàng nâu, đối chứng xanh tím; lạnh/đã đun sôi còn tinh bột trong khoảng quan sát.",
+    "explanation": "Lạnh làm phản ứng chậm, đun sôi làm enzyme biến tính. Màu mô phỏng không đo tốc độ và không chứng minh sản phẩm cuối là glucose.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/sgv-khoa-hoc-tu-nhien.4492016197",
+      "https://openstax.org/books/biology-2e/pages/34-3-digestive-system-processes"
+    ]
+  },
+  "lung-ventilation": {
+    "topic": "Hệ hô hấp",
+    "difficulty": "Cơ bản",
+    "duration_minutes": 10,
+    "curriculum_alignment": "Mô hình kiến thức mở rộng",
+    "principle": "Trong bình kín, chuyển động màng làm đổi thể tích và áp suất, tạo luồng khí qua ống vào hoặc ra bóng.",
+    "expected_result": "Kéo màng xuống làm bóng phồng, đẩy lên làm bóng xẹp; bình hở không phồng theo màng.",
+    "explanation": "Bóng không tự co như cơ; màng là tương tự cơ hoành. Chai cứng bỏ qua cơ liên sườn và mô hình không mô tả trao đổi khí hoặc bệnh lý.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/sgv-khoa-hoc-tu-nhien.4492016197",
+      "https://openstax.org/books/biology-2e/pages/39-3-breathing"
+    ]
+  },
+  "mitosis-model": {
+    "topic": "Nhiễm sắc thể và phân bào",
+    "difficulty": "Vận dụng",
+    "duration_minutes": 15,
+    "curriculum_alignment": "Mô hình kiến thức mở rộng, không yêu cầu đi sâu từng kì",
+    "principle": "DNA nhân đôi ở kì trung gian trước nguyên phân; các chromatid chị em phân li để mỗi cực nhận một bộ NST.",
+    "expected_result": "Hai tế bào con, mỗi tế bào có 4 NST đơn (2n=4), như tế bào mẹ ban đầu của mô hình.",
+    "explanation": "Số4 là quy ước minh họa, không phải số NST người. Bỏ qua biến đổi phân tử và đột biến; mô hình tế bào động vật giản lược.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/sgv-khoa-hoc-tu-nhien.4492020956",
+      "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
+    ]
+  },
+  "dna-complement": {
+    "topic": "DNA và nguyên tắc bổ sung",
+    "difficulty": "Cơ bản",
+    "duration_minutes": 10,
+    "curriculum_alignment": "Mô hình kiến thức",
+    "principle": "DNA có hai mạch ngược chiều, ghép base theo A–T và G–C.",
+    "expected_result": "Ghép mạch 3′–T A C G G T–5′ đối diện mạch mẫu 5′–A T G C C A–3′.",
+    "explanation": "Sáu cặp base là chuỗi giả lập để luyện ghép, không phải trình tự gene thật. Hình phẳng không mô tả đầy đủ cấu trúc xoắn kép hay cơ chế tái bản.",
+    "source_urls": [
+      "https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/sgv-khoa-hoc-tu-nhien.4492020956",
+      "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+    ]
+  }
+}

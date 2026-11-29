@@ -1,5 +1,11 @@
 # MongoDB Atlas — thiết kế dữ liệu v1
 
+## Bổ sung Phase4 (D24) — mở rộng validator, không đổi dữ liệu cũ
+
+State/response_json strict thêm7 nhánh v1 theo GRADE06–09; action_logs mở whitelist action/params tương ứng, vẫn additionalProperties=false, bounded arrays/enums và strict/error. Ba nhánh state v1 gốc giữ nguyên từng field/giới hạn; users/experiments/indexes không đổi. Không đổi collection hoặc rewrite user/attempt/log.
+
+DB Phase3 hiện hữu cần chạy chủ động `python -m scripts.migrate_phase04_validators` trước provision/seed và trước dùng lab mới. Script dùng guard maintenance D25, preflight cả attempts/action_logs: chỉ chấp nhận đúng validator Phase3 đã freeze trong LEGACY_SCHEMAS hoặc đúng Phase4; schema/policy lạ dừng, không overwrite. Kiểm tra document tương thích và counts trước/sau, collMod từng collection rồi verify cả hai strict/error. DDL không transaction; gián đoạn có thể chạy lại, đã cập nhật thì no-op. Trong thời gian chuyển đổi chưa cho ghi nghiệp vụ. Fresh DB dùng provision để tạo thẳng validator Phase4; migration sau đó no-op. Không chạy migration ở startup/build/request hoặc production.
+
 ## A. Quy ước, validators và vòng đời
 
 Database logic biolab, development biolab_dev, testing biolab_test_<run_id>, preview biolab_preview_<deployment_id>, production biolab. Truy cập chỉ bằng PyMongo backend; frontend không giữ URI/credential. Không lưu nghiệp vụ trên filesystem, không ghi DB khi import hoặc khởi tạo Flask. backend/database.py tái sử dụng MongoClient lazy theo instance/config; repositories nhận client/database và ClientSession để test/transaction.

@@ -14,6 +14,7 @@ from backend.routes.experiment import experiment
 from backend.services.auth import APIError
 from backend.services.serialization import InvalidId
 from backend.routes.catalog import CATALOG_PATH, catalog, load_catalog
+from backend.services.experiment_content import load_content
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 PUBLIC_FILES = {
@@ -28,6 +29,10 @@ PUBLIC_FILES = {
     "js/views/germination-view.js",
     "js/auth.js", "js/student.js", "js/teacher.js",
     "js/simulation/http-transport.js",
+    "js/simulation/specimen.js", "js/views/specimen-view.js", "js/views/workbench.js",
+    "js/simulation/water-transport.js", "js/views/water-view.js",
+    "js/simulation/digestion.js", "js/simulation/ventilation.js", "js/views/physiology-view.js",
+    "js/simulation/mitosis.js", "js/simulation/dna.js", "js/views/genetics-view.js",
 }
 ASSET_SUFFIXES = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".woff2", ".glb", ".gltf"}
 
@@ -42,6 +47,7 @@ def create_app(config=None):
                       SESSION_COOKIE_SECURE=app.config['BIOLAB_ENV'] in {'preview', 'production'})
     app.json.ensure_ascii = False
     app.extensions["catalog"] = load_catalog(app.config.get("CATALOG_PATH", CATALOG_PATH))
+    app.extensions['catalog_content'] = load_content(app.extensions['catalog'])
     app.register_blueprint(catalog)
     install_auth(app)
     app.register_blueprint(experiment)

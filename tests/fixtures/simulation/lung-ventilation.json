@@ -1,0 +1,993 @@
+[
+  {
+    "name": "leaking then sealed model with strict schema",
+    "experiment_id": "lung-ventilation",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "down"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ASSEMBLE_FIRST",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "OBSERVE_FIRST",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_seal",
+          "params": {
+            "sealed": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_seal",
+          "params": {
+            "sealed": "true"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "left"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "balloons",
+            "target": "student"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "tube",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube"
+              ],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "tube",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube"
+              ],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "balloons",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons"
+              ],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "balloons",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons"
+              ],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "membrane",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "membrane",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "down"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "AIR_LEAK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": false,
+              "diaphragm": "down",
+              "air": "still",
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_seal",
+          "params": {
+            "sealed": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "down"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "down",
+              "air": "in",
+              "observed": [
+                "down"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "down"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "down",
+              "air": "in",
+              "observed": [
+                "down"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "up"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "up",
+              "air": "out",
+              "observed": [
+                "down",
+                "up"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "up"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "up",
+              "air": "out",
+              "observed": [
+                "down",
+                "up"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "up",
+              "air": "out",
+              "observed": [
+                "down",
+                "up"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_seal",
+          "params": {
+            "sealed": false
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "parts": [
+                "tube",
+                "balloons",
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "up",
+              "air": "out",
+              "observed": [
+                "down",
+                "up"
+              ],
+              "step": 5
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "reverse assembly and direction",
+    "experiment_id": "lung-ventilation",
+    "version": 1,
+    "actions": [
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "down"
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ASSEMBLE_FIRST",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "OBSERVE_FIRST",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [],
+              "sealed": false,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_seal",
+          "params": {
+            "sealed": 1
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_seal",
+          "params": {
+            "sealed": "true"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "left"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "balloons",
+            "target": "student"
+          }
+        },
+        "expected_error": "INVALID_ACTION"
+      },
+      {
+        "action": {
+          "type": "set_seal",
+          "params": {
+            "sealed": true
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [],
+              "sealed": true,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 0
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "membrane",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "membrane",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane"
+              ],
+              "sealed": true,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 1
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "balloons",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons"
+              ],
+              "sealed": true,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "balloons",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons"
+              ],
+              "sealed": true,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 2
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "tube",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons",
+                "tube"
+              ],
+              "sealed": true,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "use_tool",
+          "params": {
+            "tool": "tube",
+            "target": "chamber"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons",
+                "tube"
+              ],
+              "sealed": true,
+              "diaphragm": "rest",
+              "air": "rest",
+              "observed": [],
+              "step": 3
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "up"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons",
+                "tube"
+              ],
+              "sealed": true,
+              "diaphragm": "up",
+              "air": "out",
+              "observed": [
+                "up"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "up"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons",
+                "tube"
+              ],
+              "sealed": true,
+              "diaphragm": "up",
+              "air": "out",
+              "observed": [
+                "up"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "down"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons",
+                "tube"
+              ],
+              "sealed": true,
+              "diaphragm": "down",
+              "air": "in",
+              "observed": [
+                "up",
+                "down"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "move_diaphragm",
+          "params": {
+            "direction": "down"
+          }
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "OK",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "active",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons",
+                "tube"
+              ],
+              "sealed": true,
+              "diaphragm": "down",
+              "air": "in",
+              "observed": [
+                "up",
+                "down"
+              ],
+              "step": 4
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "finish",
+          "params": {}
+        },
+        "expected": {
+          "accepted": true,
+          "feedback_code": "COMPLETED",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons",
+                "tube"
+              ],
+              "sealed": true,
+              "diaphragm": "down",
+              "air": "in",
+              "observed": [
+                "up",
+                "down"
+              ],
+              "step": 5
+            }
+          }
+        }
+      },
+      {
+        "action": {
+          "type": "set_seal",
+          "params": {
+            "sealed": false
+          }
+        },
+        "expected": {
+          "accepted": false,
+          "feedback_code": "ALREADY_COMPLETED",
+          "state": {
+            "experiment_id": "lung-ventilation",
+            "version": 1,
+            "status": "completed",
+            "data": {
+              "parts": [
+                "membrane",
+                "balloons",
+                "tube"
+              ],
+              "sealed": true,
+              "diaphragm": "down",
+              "air": "in",
+              "observed": [
+                "up",
+                "down"
+              ],
+              "step": 5
+            }
+          }
+        }
+      }
+    ]
+  }
+]
