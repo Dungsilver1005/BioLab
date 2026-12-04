@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "task_directory": "docs/tasks/3d-phase2",
+  "branch": "feature/3d-lab",
+  "codex_timeout_seconds": 14400,
+  "test_timeout_seconds": 1800,
+  "gate_commands": [
+    [
+      "npm",
+      "run",
+      "build:vendor"
+    ],
+    [
+      "npm",
+      "test"
+    ],
+    [
+      "python",
+      "-m",
+      "pytest",
+      "tests/python",
+      "-q"
+    ],
+    [
+      "node",
+      "tests/e2e/interaction-engine.mjs"
+    ],
+    [
+      "node",
+      "tests/e2e/selection.mjs"
+    ],
+    [
+      "node",
+      "tests/e2e/drag.mjs"
+    ],
+    [
+      "node",
+      "tests/e2e/lab-modes.mjs"
+    ],
+    [
+      "node",
+      "tests/e2e/all-labs-3d.mjs"
+    ]
+  ],
+  "tasks": [
+    {
+      "id": "3D-D2-P01",
+      "file": "docs/tasks/3d-phase2/3D-D2-P01_3D_Interaction_Engine.md",
+      "dependencies": [],
+      "existing_artifacts": [
+        "public/js/simulation3d/core/interaction-engine.js",
+        "tests/js/interaction-engine.test.js",
+        "tests/e2e/interaction-engine.mjs"
+      ],
+      "existing_evidence": [
+        "docs/tasks/3d-phase2/EVIDENCE.md",
+        "docs/tasks/3d-phase2/INTERACTION_CONTRACT.md"
+      ]
+    },
+    {
+      "id": "3D-D2-P02",
+      "file": "docs/tasks/3d-phase2/3D-D2-P02_Raycasting_Selection.md",
+      "dependencies": [
+        "3D-D2-P01"
+      ],
+      "existing_artifacts": [
+        "public/js/simulation3d/core/object-picker.js",
+        "public/js/simulation3d/core/selection-controller.js",
+        "tests/js/object-picker.test.js",
+        "tests/js/selection-controller.test.js",
+        "tests/e2e/selection.mjs"
+      ],
+      "existing_evidence": [
+        "docs/tasks/3d-phase2/P02_EVIDENCE.md",
+        "docs/tasks/3d-phase2/P02_SELECTION_CONTRACT.md"
+      ]
+    },
+    {
+      "id": "3D-D2-P03",
+      "file": "docs/tasks/3d-phase2/3D-D2-P03_Drag_Drop.md",
+      "dependencies": [
+        "3D-D2-P01",
+        "3D-D2-P02"
+      ],
+      "existing_artifacts": [
+        "public/js/simulation3d/core/drag-motion.js",
+        "public/js/simulation3d/core/drag-controller.js",
+        "tests/js/drag-motion.test.js",
+        "tests/js/drag-controller.test.js",
+        "tests/e2e/drag.mjs"
+      ],
+      "existing_evidence": [
+        "docs/tasks/3d-phase2/P03_EVIDENCE.md",
+        "docs/tasks/3d-phase2/P03_DRAG_CONTRACT.md"
+      ]
+    },
+    {
+      "id": "3D-D2-P04",
+      "file": "docs/tasks/3d-phase2/3D-D2-P04_Snap_Point.md",
+      "dependencies": [
+        "3D-D2-P03"
+      ]
+    },
+    {
+      "id": "3D-D2-P05",
+      "file": "docs/tasks/3d-phase2/3D-D2-P05_Effects_Animation.md",
+      "dependencies": [
+        "3D-D2-P04"
+      ]
+    },
+    {
+      "id": "3D-D2-P06",
+      "file": "docs/tasks/3d-phase2/3D-D2-P06_Experiment_Reducer_Integration.md",
+      "dependencies": [
+        "3D-D2-P01",
+        "3D-D2-P02",
+        "3D-D2-P03",
+        "3D-D2-P04",
+        "3D-D2-P05"
+      ]
+    },
+    {
+      "id": "3D-D2-P07",
+      "file": "docs/tasks/3d-phase2/3D-D2-P07_Pilot_Onion_Epidermis.md",
+      "dependencies": [
+        "3D-D2-P01",
+        "3D-D2-P02",
+        "3D-D2-P03",
+        "3D-D2-P04",
+        "3D-D2-P05",
+        "3D-D2-P06"
+      ]
+    },
+    {
+      "id": "3D-D2-P08",
+      "file": "docs/tasks/3d-phase2/3D-D2-P08_Remaining_9_Labs.md",
+      "dependencies": [
+        "3D-D2-P07"
+      ]
+    },
+    {
+      "id": "3D-D2-P09",
+      "file": "docs/tasks/3d-phase2/3D-D2-P09_Testing_Acceptance.md",
+      "dependencies": [
+        "3D-D2-P01",
+        "3D-D2-P02",
+        "3D-D2-P03",
+        "3D-D2-P04",
+        "3D-D2-P05",
+        "3D-D2-P06",
+        "3D-D2-P07",
+        "3D-D2-P08"
+      ]
+    }
+  ]
+}

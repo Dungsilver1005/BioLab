@@ -7,6 +7,8 @@ import { mountSpecimen } from './views/specimen-view.js';
 import { mountWater } from './views/water-view.js';
 import { mountDigestion, mountVentilation } from './views/physiology-view.js';
 import { mountMitosis, mountDna } from './views/genetics-view.js';
+import { mountLab3dView } from './views/lab-mode-view.js';
+import { getLabPractice } from './views/lab-practice-catalog.js';
 
 export const simulatorRegistry = new Map();
 simulatorRegistry.set('onion-epidermis@1', mountMicroscope);
@@ -28,36 +30,59 @@ export function createLabController(container, record, { mount, transportFactory
   let destroyed = false;
   let generation = 0;
   let blocked = false;
-  async function perform(operation, fallback = 'READY') {
-    if (busy || destroyed) return;
+  let latest = null, pendingAction = null, notifying = false;
+  const observers = new Set();
+  const copy = (value) => structuredClone(value);
+  function frozen(value) {
+    if (value && typeof value === 'object') { Object.values(value).forEach(frozen); Object.freeze(value); }
+    return value;
+  }
+  function getState() { return frozen({ experimentId: record.id, version: record.version, generation, busy, blocked, destroyed, snapshot: copy(latest) }); }
+  function notify(listener, type, fields = {}) {
+    const previous = notifying; notifying = true;
+    try { listener(frozen({ type, ...getState(), ...copy(fields) })); } catch { /* Observers cannot interrupt the existing 2D pipeline. */ }
+    finally { notifying = previous; }
+  }
+  function publish(type, fields) { for (const listener of [...observers]) if (observers.has(listener)) notify(listener, type, fields); }
+  async function perform(operation, fallback = 'READY', action = null) {
+    if (busy || destroyed || notifying) return;
     busy = true;
     const current = generation;
     container.inert = true;
     container.setAttribute('aria-busy', 'true');
     onBusy(true);
+    publish('status');
     try {
       const snapshot = await operation();
-      blocked = false;
-      if (!destroyed && current === generation) { view.render(snapshot); onFeedback(snapshot.feedback_code || fallback, false, snapshot); }
-      return snapshot;
+      if (!destroyed && current === generation) {
+        blocked = false; latest = copy(snapshot); pendingAction = null;
+        view.render(snapshot); onFeedback(snapshot.feedback_code || fallback, false, snapshot);
+        publish(typeof snapshot.accepted === 'boolean' && action ? 'result' : 'snapshot', { action });
+        return snapshot;
+      }
     } catch (error) {
       if (!destroyed && current === generation) {
         blocked = Boolean(error.retryable || error.fatal);
-        if (error.snapshot) view.render(error.snapshot);
+        if (!error.retryable) pendingAction = null;
+        if (error.snapshot) { latest = copy(error.snapshot); view.render(error.snapshot); }
         onFeedback(error.code === 'INVALID_ACTION' ? 'INVALID_ACTION' : 'ACTION_FAILED', true, error.snapshot, error);
+        publish('error', { action, error: { code: error.code, status: error.status, message: error.message,
+          retryable: Boolean(error.retryable), fatal: Boolean(error.fatal) } });
       }
     } finally {
-      if (!destroyed && current === generation) { busy = false; container.inert = blocked; container.setAttribute('aria-busy', 'false'); onBusy(false); }
+      if (!destroyed && current === generation) { busy = false; container.inert = blocked; container.setAttribute('aria-busy', 'false'); onBusy(false); publish('status'); }
     }
   }
   async function dispatch(action) {
-    if (blocked || busy || destroyed) return;
-    return perform(() => transport.dispatch(action));
+    if (blocked || busy || destroyed || notifying) return;
+    const request = copy(action); pendingAction = copy(request);
+    return perform(() => transport.dispatch(request), 'READY', request);
   }
   async function reset() {
-    if (destroyed || busy) return;
+    if (destroyed || busy || notifying) return;
     generation++;
     blocked = false;
+    latest = null; pendingAction = null; publish('reset');
     transport?.dispose();
     view?.destroy();
     transport = transportFactory(record.id, record.version);
@@ -65,7 +90,21 @@ export function createLabController(container, record, { mount, transportFactory
     return perform(() => transport.getSnapshot());
   }
   const ready = reset();
-  return { dispatch, reset, ready, retry() { blocked = false; return perform(() => transport.retry ? transport.retry() : transport.getSnapshot()); }, destroy() { destroyed = true; generation++; view?.destroy(); transport?.dispose(); } };
+  return { dispatch, reset, ready, getState,
+    subscribe(listener) {
+      if (typeof listener !== 'function') throw Error('INVALID_LAB_OBSERVER');
+      if (destroyed) { notify(listener, 'destroy'); return () => {}; }
+      observers.add(listener); notify(listener, latest ? 'snapshot' : 'status'); return () => observers.delete(listener);
+    },
+    retry() {
+      if (busy || destroyed || notifying) return;
+      blocked = false; return perform(() => transport.retry ? transport.retry() : transport.getSnapshot(), 'READY', copy(pendingAction));
+    },
+    destroy() {
+      if (destroyed || notifying) return;
+      destroyed = true; generation++; publish('destroy'); observers.clear(); latest = null; pendingAction = null;
+      view?.destroy(); transport?.dispose();
+    } };
 }
 
 export function mountLab(root, record, { transportFactory = createLocalTransport, persisted = false, onNewAttempt } = {}) {
@@ -109,12 +148,15 @@ export function mountLab(root, record, { transportFactory = createLocalTransport
       ? 'Đã đồng bộ trạng thái máy chủ. Hãy xem lại tiến độ rồi chọn thao tác tiếp theo.'
       : error?.message || (code === 'INVALID_ACTION' ? 'Thao tác không hợp lệ. Hãy kiểm tra lựa chọn.' : 'Chưa thể thực hiện thao tác. Vui lòng thử lại.');
   } });
+  const cleanupPreview = mountLab3dView(container, record.id, { practice: getLabPractice(record), labController: controller });
   const retry = () => controller.retry();
   retryButton.addEventListener('click', retry);
-  const reset = () => persisted ? onNewAttempt?.() : controller.reset();
+  const reset = () => { cleanupPreviewMode(); return persisted ? onNewAttempt?.() : controller.reset(); };
+  // Reset follows the existing 2D flow; switching mode never calls reset.
+  function cleanupPreviewMode() { root.querySelector('[data-mode="2d"]')?.click(); }
   resetButton.addEventListener('click', reset);
   resetButton.nextElementSibling.textContent = persisted ? 'Tạo lượt mới để làm lại; lượt cũ vẫn được giữ trong lịch sử.' : 'Tạo lượt mới để thực hành lại từ đầu. Chế độ khách không lưu tiến độ.';
-  return () => { resetButton.removeEventListener('click', reset); retryButton.removeEventListener('click', retry); controls.remove(); controller.destroy(); };
+  return () => { cleanupPreview(); resetButton.removeEventListener('click', reset); retryButton.removeEventListener('click', retry); controls.remove(); controller.destroy(); };
 }
 
 export function renderLab(record) {

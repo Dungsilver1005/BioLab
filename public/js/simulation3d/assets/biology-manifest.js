@@ -1,0 +1,28 @@
+const entries = [
+  ['beaker', 'Cốc nước', ['control', 'test'], 'Thành cốc và nước trong suốt'],
+  ['aquatic-plant', 'Cây thủy sinh', [], 'Thân với các vòng lá trong nước'],
+  ['lamp', 'Đèn chiếu sáng', ['light'], 'Đèn mô hình, không phải phép đo lux'],
+  ['conditions-panel', 'Bộ điều chỉnh điều kiện', ['co2', 'temperature', 'oxygen'], 'Núm và thang chỉ thị minh họa, không tương tác'],
+  ['record-board', 'Bảng ghi', [], 'Bảng trống minh họa; dữ liệu thật của lượt nằm ở 2D'],
+  ['seed-tray', 'Khay 10 hạt', ['control', 'test'], 'Hạt dạng đậu có rốn hạt; rễ mầm minh họa, không dự đoán số hạt của lượt'],
+  ['euglena', 'Trùng roi xanh', ['euglena_sample'], 'Cơ thể thuôn, roi, điểm mắt, lục lạp và nhân'],
+  ['paramecium', 'Trùng giày', ['paramecium_sample'], 'Cơ thể dạng đế giày, lông bơi, rãnh miệng và không bào'],
+  ['leaf-cell', 'Tế bào lá', ['leaf_sample'], 'Thành tế bào, màng, không bào, nhân và lục lạp'],
+  ['animal-cell', 'Tế bào động vật', ['animal_sample'], 'Màng, nhân, ty thể; không thành tế bào hoặc lục lạp'],
+  ['celery', 'Cành cần tây', ['celery'], 'Cuống có bó mạch và lá có gân'],
+  ['stem-section', 'Lát cắt mạch dẫn', ['scissors'], 'Mạch gỗ riêng biệt trong cuống, không nhuộm toàn thân'],
+  ['scissors', 'Kéo cắt mô phỏng', ['scissors'], 'Hai tay cầm và lưỡi kéo'],
+  ['test-tube', 'Ống nghiệm', ['control', 'test'], 'Ống nghiệm đáy tròn, mẫu dung dịch'],
+  ['reagent-bottle', 'Chai dung dịch', ['starch', 'amylase', 'water', 'iodine'], 'Chai cổ hẹp, nhãn theo từng dung dịch'],
+  ['water-bath', 'Bể ủ', ['temperature'], 'Bể nước và giá đỡ ống'],
+  ['ventilation-model', 'Mô hình thông khí', ['chamber', 'tube', 'balloons', 'membrane'], 'Chai cứng, ống Y, hai bóng, nút kín và màng cao su; không phải giải phẫu phổi'],
+  ['mitosis-cell', 'Kỳ giữa 2n=4', ['cell', 'equator', 'spindle', 'chromosome_1', 'chromosome_2', 'chromosome_3', 'chromosome_4'], 'Bốn NST kép đã nhân đôi trước nguyên phân, gắn thoi tại tâm động'],
+  ['daughter-cell', 'Tế bào con 2n=4', ['divide'], 'Bốn NST đơn mỗi tế bào, sau phân li chromatid'],
+  ['dna-helix', 'DNA xoắn kép', ['A', 'T', 'G', 'C', 'position_1', 'position_2', 'position_3', 'position_4', 'position_5', 'position_6'], 'Sáu cặp ATGCCA/TACGGT, hai mạch ngược chiều; đoạn xoắn minh họa không đúng tỷ lệ phân tử'],
+];
+export const BIOLOGY_MANIFEST = Object.freeze(Object.fromEntries(entries.map(([id, label, sourceIds, purpose]) => [id, Object.freeze({
+  id, label, purpose, sourceIds: Object.freeze(sourceIds),
+  provenance: 'procedural/self-authored', license: 'project-authored; no third-party assets; redistribution subject to BioLab project terms',
+  pivot: 'bottom-center; Y-up', units: 'illustrative-world-units',
+  ownership: 'exclusive-per-instance; transfer to Scene Engine owned root',
+})])));

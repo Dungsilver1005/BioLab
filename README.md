@@ -124,6 +124,8 @@ PyMongo 4.20.2 đã bao gồm DNS dependency; extra lịch sử `[srv]` không c
 
 Đọc [AGENTS.md](AGENTS.md) và [STATUS](docs/workflow/STATUS.md), giao một task hoặc một phase. Với phase, thực hiện từng task theo dependency, cập nhật checkpoint, dừng ở cuối phase hoặc khi bị chặn; không bỏ qua kiểm thử bắt buộc. Quy tắc phase trong AGENTS được ưu tiên so với hướng dẫn task đơn lẻ trong các tài liệu cũ.
 
+Harness tự động cho 3D phase 2: xem [hướng dẫn Task Runner](scripts/task-harness/README.md). Mặc định chỉ dry-run; `-Run` mới mở các session Codex độc lập, chạy gate và cập nhật checkpoint.
+
 ## Chạy thử tài khoản và thực hành đã lưu
 
 Trên cluster Atlas development hiện có, URI phải dùng path `/biolab_dev` (giữ nguyên host/credential, đổi riêng tên DB từ URI được cấp). Cấp `MONGODB_URI`, `MONGODB_DB_NAME=biolab_dev`, `BIOLAB_ENV=development`, `BIOLAB_PERSISTENCE_ENABLED=true` và `SECRET_KEY` cố định qua Environment Variables; không đặt URI/key trên command line hoặc Git. PowerShell có thể nhập ẩn bằng `Read-Host -AsSecureString`, chuyển vào biến môi trường bằng `System.Net.NetworkCredential`; không in giá trị. Không tự nạp `.env`.
