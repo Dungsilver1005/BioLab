@@ -13,6 +13,7 @@
   "devDependencies": {
     "chart.js": "4.6.2",
     "esbuild": "0.28.2",
+    "three": "0.187.0",
     "vercel": "68.0.0"
   }
 }

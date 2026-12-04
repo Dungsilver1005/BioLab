@@ -1,19 +1,30 @@
-# HANDOFF — Phase 4 local hoàn tất (2026-11-29)
+# HANDOFF — 3D-D1-P05X DONE (2026-12-04)
 
-- Scope P04-01/P04-02/P04-03/P04-04/P04-05/P04-06/P04-07/P04-08 đều DONE. LMS-P04-01–06 DEFERRED, tài liệu cũ ở docs/tasks/archive/lms; không Phase5–7/OPTIONAL/deploy/production/commit/push.
-- D24 thay Phase4 LMS bằng7 lab mới; D25 mở rộng D23 cho Phase4 local, test chỉ biolab_test_p03_20261129/app-seed chỉ biolab_dev. Credential opt-in và guard production/hosted giữ nguyên; URI/key không vào file/log/Git.
-- Đúng10 lab, phân bố khối6/7/8/9=3/3/2/2. Giữ nguyên3 lab v1/reducers/fixtures/seed content; thêm protist-observation, cell-comparison, stem-water-transport, starch-digestion, lung-ventilation, mitosis-model, dna-complement.
-- File chính: backend/simulation/{specimen,water_transport,digestion,ventilation,mitosis,dna}.py; public/js/simulation tương ứng; views/{workbench,specimen-view,water-view,physiology-view,genetics-view}.js; registries engine/lab và local public whitelist.
-- Catalog data/experiments.json giữ8 field seed cũ; data/experiment_content.json + services/experiment_content.py bổ sung whitelist metadata API. Library có hình/topic/difficulty/duration/start/filter6–9 và latest owned progress; history filter đủ10. Guest không gọi attempt API.
-- Core BSON state/action whitelist đã mở rộng strict/bounded cho7 lab; freeze LEGACY_SCHEMAS,3 nhánh v1 cũ và users/experiments validators giữ nguyên. scripts/migrate_phase04_validators.py explicit preflight2 collections, chỉ bản Phase3/Phase4 đã biết, unknown conflict dừng, collMod strict/error + no-op/verify. Không auto migration/seed ở app/build; DDL không transaction nên chỉ ghi nghiệp vụ sau cả2 schema verified.
-- Lượt gate đầu192 PASS/7 FAIL create503 đã tìm và sửa thiếu whitelist BSON; không nới validation/đổi reducer/score để qua test. Evidence ở tests/e2e/phase04.md và PHASE04_AUDIT.
-- FINAL .venv/Scripts/python.exe -m pytest tests/python --atlas-integration -q -p no:cacheprovider --tb=short --basetemp=.cache/pytest-p0408-atlas-final →209 PASS/no skips (402.37s). Target BSON10 PASS (6.18s) sau chỉnh cleanup fixture; regression Atomic/CAS/unique/concurrency/replay/ACL cũ PASS.
-- FINAL npm.cmd test →61 PASS; npm.cmd run build:vendor PASS. Offline trước migration167 PASS+32 Atlas SKIP chỉ là checkpoint, không thay full gate thật.
-- Browser Chrome/Playwright1.60: run-phase02.mjs suite4 PASS; phase04.mjs đủ7 lab mới PASS (sources/keyboard/touch/wrong/conditions/complete/reset/320; drag thật2 lab kính); library04.mjs10 cards/grades/search/empty/reset/320/guest-no-attempt/student status UI PASS.
-- Browser real Atlas: auth.mjs/phase03.mjs/persistence04.mjs exit0,3 lab cũ score95 + retry409/lost response +7 lab mới full UI/server fixture parity, score/reload/resume/history/reset/read-only/owner404/latest status. QA completed-feedback sửa; persistence04 --resume-only đủ7 PASS. Ảnh desktop/mobile/test-results đã xem.
-- Atlas test + development migration2 lần mỗi DB PASS; development seed inserted7 rồi0/tổng10, _id/nội dung3 lab cũ và business counts giữ nguyên. Bốn collections users/experiments/attempts/action_logs, indexes giữ nguyên. Browser fixture giả danh chỉ ở test để đối chiếu; không xóa dữ liệu cũ.
-- Preview sản phẩm http://127.0.0.1:5036/#/experiments; read-only Chrome Atlas ready/catalog10/filter3-3-2-2/onion mount/no errors PASS. .cache/p04-development-preview.json giữ pid/port; SECRET_KEY/URI chỉ trong child env/RAM, không auto key trong app. Restart cần cấp env đúng như README, không tự nạp .env.
-- Test server5035 đã dừng. Harness nhập credential Phase4 được đóng sau kiểm tra cuối; preview development5036 tiếp tục chạy. Không dùng fixture password làm tài khoản sản phẩm mặc định; đăng ký giả danh hoặc CLI teacher chủ động.
-- Rà cuối UTF-8/Python AST/no real URI literals/static all200/private404/git diff --check PASS; không thêm dependency/framework. Các file taskP04–P07 bị xóa và docs/note.md có sẵn trước phiên được bảo toàn; archive LMS lấy từ Git HEAD, không khôi phục đè user deletion.
-- P01-04 Vercel vẫn BLOCKED ngoài scope; chưa production-ready/multi-instance hardening/giáo viên thẩm định. Nguồn SGV6/7/8/9 và OpenStax ở audit/content; nguyên phân chi tiết là mở rộng, enzyme/phổi là mô hình kiến thức bổ trợ, mọi hình/dữ liệu minh họa.
-- Dừng ở cuối Phase4. P05-01 chỉ READY theo dependency, không được giao; file task đã bị xóa sẵn cần rà trước phiên sau. Bước tiếp: người dùng review10 lab và giáo viên thẩm định nội dung; commit riêng khi được yêu cầu.
+- P05X-T01–T06 DONE; AC-01–10 PASS. P06 READY theo dependency, phạm vi10lab; chưa được giao/chưa thực hiện.
+- Branch feature/3d-lab, HEAD c39b0dfffbb09595a71d76fa5e65e94ad12cd165; giữ dirty work P01–P05, chưa commit/push/merge/deploy/DB thật.
+- Baseline P05 nghiệm thu lại trước mở rộng: build PASS, JS83 PASS, Python180 PASS+40 Atlas SKIP;7browser suites PASS.
+- Audit mapping10records từ catalog/seed/inventory/reducer/views trong docs/tasks/3d-day1/3D-D1-P05X.md.
+- Chung Scene Engine/factories/adapter. Registry slug→lazy đúng1scene;9modules mới, onion P04 giữ nguyên.
+- UI metadata nhẹ views/lab-preview-catalog.js; initial2D không tải bất kỳ simulation3d module hoặc Three.js.
+- 20factories mới+manifest/anchors/provenance/license, tái dùng7P04; mô hình phóng đại và preview cố định ghi rõ.
+- Core thêm configureCamera(position/target/saveState); defaults P03 giữ nguyên, keyboard theo target riêng.
+- Controller/view2D/transport/attempt/pending/retry không remount; toggle chỉ hidden, không action API.
+- Token generation chống import/callback cũ; fallback dynamic import/noWebGL2/renderer/contextlost giữ tiến độ.
+- Geometry/material/texture sở hữu riêng từng root; nhãn Sprite clone quad, không dùng shared ArrowHelper.
+- npm.cmd run build:vendor PASS; npm.cmd test89 PASS/0FAIL/0SKIP (baseline83); Python194 PASS/40 intentional Atlas SKIP,5.82s.
+- Chrome158.0.8127.89: vendor3d/onion/photosynthesis/phase01/scene-engine/onion-workbench/lab-modes7suites PASS.
+- phase02/phase04/library04 bổ sung PASS; full2D của7lab mới vẫn complete/reset/keyboard/touch/320 PASS.
+- all-labs-3d.mjs PASS10/10: library→valid2D→preview/camera→same2D;1440/768/390/320;mouse/keyboard/native touch/pinch/reset.
+- Mỗi lab4desktop cycles+10rapidtoggle; contextlost thực đủ10lab; sceneimportpending→route khác không mount muộn.
+- Network1067requests same-origin;initial0Three/0simulation3d;freshcontext đúng1scenemodule;guest0attempt/toggle0mutation.
+- Student mock P05 giữ attempt/snapshot/seq/pending503/retry/logout;0request do toggle. Không chứng nhận Atlas thực.
+- 40desktop engines:canvas0/RAF0/listeners0/geometry+material+texture disposal đủ/renderer memory0. Mobile/crosslab/fallback cleanup PASS.
+- Preview measured543–1116ms ở lần cuối, không phải benchmark/SLA;drawcalls18–131,triangles3216–53466;DPR<=2.
+-20production screenshots từ preview-screenshots.mjs PASS và đã xem;test-results/all-labs-<slug>-desktop.png và-mobile.png.
+- RawJSON test-results/all-labs-3d-results.json;logs p05x-<suite>.log và baseline logs p05-baseline-<suite>.log;artifacts ignored.
+-20files mới/13files sửa so với P05, danh sách đầy đủ+AC+metrics+20ảnh trong EVIDENCE mụcP05X;không sửa nghiệp vụ/DB/reducer/2Dflow/dependency.
+- Static whitelist chỉ14exact additions;Python local200/production404 guards đầy đủ. git diff --check và new-source UTF8/whitespace PASS.
+- Server offline riêng http://127.0.0.1:5056/#/experiments (session71505),health ok;direct /#/lab/<slug>,bấm Xem trước3D.
+- Restart/E2E env scrub commands trong EVIDENCE;không.env/seed/migration/LLM/Atlas;không dừng server khác.
+- Giới hạn:3D preview minh họa,không thực hành/chấm điểm3D;Chrome mobile emulation,chưa vật lý/Safari/hosted/benchmark dài hạn.
+- Hosted gate P01-04 cũ vẫn BLOCKED riêng. Dừng chờ nghiệm thu P05X;không tự thực hiện P06/ngày2.

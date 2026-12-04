@@ -7,6 +7,7 @@ import { mountSpecimen } from './views/specimen-view.js';
 import { mountWater } from './views/water-view.js';
 import { mountDigestion, mountVentilation } from './views/physiology-view.js';
 import { mountMitosis, mountDna } from './views/genetics-view.js';
+import { mountLab3dView } from './views/lab-mode-view.js';
 
 export const simulatorRegistry = new Map();
 simulatorRegistry.set('onion-epidermis@1', mountMicroscope);
@@ -109,12 +110,15 @@ export function mountLab(root, record, { transportFactory = createLocalTransport
       ? 'Đã đồng bộ trạng thái máy chủ. Hãy xem lại tiến độ rồi chọn thao tác tiếp theo.'
       : error?.message || (code === 'INVALID_ACTION' ? 'Thao tác không hợp lệ. Hãy kiểm tra lựa chọn.' : 'Chưa thể thực hiện thao tác. Vui lòng thử lại.');
   } });
+  const cleanupPreview = mountLab3dView(container, record.id);
   const retry = () => controller.retry();
   retryButton.addEventListener('click', retry);
-  const reset = () => persisted ? onNewAttempt?.() : controller.reset();
+  const reset = () => { cleanupPreviewMode(); return persisted ? onNewAttempt?.() : controller.reset(); };
+  // Reset follows the existing 2D flow; switching mode never calls reset.
+  function cleanupPreviewMode() { root.querySelector('[data-mode="2d"]')?.click(); }
   resetButton.addEventListener('click', reset);
   resetButton.nextElementSibling.textContent = persisted ? 'Tạo lượt mới để làm lại; lượt cũ vẫn được giữ trong lịch sử.' : 'Tạo lượt mới để thực hành lại từ đầu. Chế độ khách không lưu tiến độ.';
-  return () => { resetButton.removeEventListener('click', reset); retryButton.removeEventListener('click', retry); controls.remove(); controller.destroy(); };
+  return () => { cleanupPreview(); resetButton.removeEventListener('click', reset); retryButton.removeEventListener('click', retry); controls.remove(); controller.destroy(); };
 }
 
 export function renderLab(record) {

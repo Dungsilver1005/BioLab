@@ -1,4 +1,13 @@
 :root { font: 16px/1.65 "Segoe UI", system-ui, sans-serif; color: #253d35; background: #f8faf9; --green: #176348; --dark: #123e30; --muted: #62776d; --border: #dce6df; }
+.lab-view-modes, .lab-preview-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.lab-view-modes .button[aria-pressed="true"], .lab-view-modes .button[aria-pressed="true"]:hover:not(:disabled) { color: #fff; background: var(--green); border-color: var(--green); }
+.lab-view-adapter { min-width: 0; }
+.lab-preview { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: #f4f8f5; }
+.lab-preview-notice { font-weight: 650; color: var(--dark); }
+.lab-preview-canvas { width: 100%; aspect-ratio: 1.4; min-width: 0; overflow: hidden; border-radius: 9px; background: #f1f5f9; margin-bottom: 1rem; }
+.lab-preview-actions .button { flex: 1 1 auto; }
+.simulation-panel .simulation-placeholder[hidden], .lab-preview[hidden] { display: none; }
+@media (max-width: 600px) { .lab-preview { padding: .6rem; } .lab-preview-canvas { aspect-ratio: 1; } .lab-view-modes .button { flex: 1 1 100%; } }
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; text-decoration: none; }

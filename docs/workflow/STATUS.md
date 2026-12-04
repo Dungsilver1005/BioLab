@@ -52,5 +52,22 @@ Ngoại lệ D23 (user duyệt 2026-11-29): credential hiện có được dùng
 | P06-02 | TODO | P06-01 | — |
 | P06-03 | TODO | P06-02 | — |
 | P07-01 | OPTIONAL | P06-03 | — |
+| 3D-D1-P01 | DONE | Người dùng giao P01 | [Audit/nhánh/baseline](../tasks/BioLab_3D_Day1_Plan.md#3d-d1-p01--audit-repository-nhánh-git-và-baseline); JS61 PASS/Python169 PASS+40 Atlas SKIP/build+Chrome smoke PASS; [evidence](../tasks/3d-day1/EVIDENCE.md) |
+| 3D-D1-P02 | DONE | 3D-D1-P01 | [Vendor Three.js](../tasks/BioLab_3D_Day1_Plan.md#3d-d1-p02--tích-hợp-threejs-và-pipeline-vendor); P02-T01/T02/T03 DONE, AC-01–04 PASS; three0.187.0/MIT/ESM769439B; JS62/Python174+40 Atlas SKIP/Chrome vendor+2D+Chart PASS; [evidence](../tasks/3d-day1/EVIDENCE.md#3d-d1-p02--tích-hợp-threejs-và-pipeline-vendor) |
+| 3D-D1-P03 | DONE | 3D-D1-P02 | [Scene Engine](../tasks/BioLab_3D_Day1_Plan.md#3d-d1-p03--xây-dựng-3d-scene-engine); P03-T01/T02/T03 DONE, AC-01–04 PASS; JS68/Python175+40 Atlas SKIP/build+Chrome WebGL2/2D/lifecycle/touch PASS; [evidence](../tasks/3d-day1/EVIDENCE.md#3d-d1-p03--xây-dựng-3d-scene-engine) |
+| 3D-D1-P04 | DONE | 3D-D1-P03 | T01/T02/T03/T04 DONE, AC-01–04 PASS; 7 factories/manifest/registry; JS77/Python178+40 Atlas SKIP/build+Chrome vendor/2D/Scene Engine/Workbench PASS; [evidence](../tasks/3d-day1/EVIDENCE.md#3d-d1-p04--thư-viện-dụng-cụ-và-bàn-thực-hành-3d) |
+| 3D-D1-P05 | DONE | 3D-D1-P04 | T01/T02/T03/T04 DONE, AC-01–04 PASS; JS83/Python180+40 Atlas SKIP/build+7 browser suites PASS; [evidence](../tasks/3d-day1/EVIDENCE.md#3d-d1-p05--tích-hợp-chế-độ-2d3d-vào-biolab); direct local5055 |
+| 3D-D1-P05-T01 | DONE | 3D-D1-P04 | Adapter tại mountLab, UI thật 2D/3D/lazy/camera/1440/390/320/9 lab khác PASS; JS mục tiêu21 PASS |
+| 3D-D1-P05-T02 | DONE | 3D-D1-P05-T01 | Guest/student mock giữ mounted state/attempt/pending/retry; rapid/import cancel/route/logout cleanup canvas/RAF/listener/GPU0 PASS |
+| 3D-D1-P05-T03 | DONE | 3D-D1-P05-T02 | Import/no WebGL2/renderer/workbench/native context loss PASS; cleanup/state/status Việt/tiếp tục2D/no retry PASS |
+| 3D-D1-P05-T04 | DONE | 3D-D1-P05-T03 | Build/JS83/Python180+40 intentionalSKIP/vendor/Chart/2D/Scene/Workbench/integration PASS; network0 toggle/7engine cleanup0/QA ảnh/diff PASS |
+| 3D-D1-P05X | DONE | 3D-D1-P05 | [Task](../tasks/3d-day1/3D-D1-P05X.md); T01–T06/AC01–10 PASS; 10lab/20models mới; JS89/Python194+40AtlasSKIP/build/7browser+3expanded2D+10labE2E/20ảnh/diff PASS; local5056 |
+| P05X-T01 | DONE | 3D-D1-P05 | Mapping10catalog/seed/inventory/reducers/views trong task; baselineP05 nghiệm thu lại PASS |
+| P05X-T02 | DONE | P05X-T01 | Registry nhẹ10slug, lazy đúng1scene; unknown/prototype keys fail closed |
+| P05X-T03 | DONE | P05X-T02 | 20factories/manifest/anchors/provenance; finite/isolated resources/biology tests PASS |
+| P05X-T04 | DONE | P05X-T03 | 9scenes mới+builder, onion giữ nguyên; camera/reset/recreate/frustum PASS |
+| P05X-T05 | DONE | P05X-T04 | Adapter10lab; mounted2D/state/attemptmock/fallback/cancel; initial0Three/0simulation3d;14exactstatic mappings PASS |
+| P05X-T06 | DONE | P05X-T05 | Chrome10lab desktop/mobile/touch/contextloss;1067sameoriginrequests/0togglemutation/cleanupGPU0;20ảnh đã xem;[evidence](../tasks/3d-day1/EVIDENCE.md#3d-d1-p05x--expand-3d-preview-to-all-experiments) |
+| 3D-D1-P06 | READY | 3D-D1-P05X | [Regression/bàn giao](../tasks/BioLab_3D_Day1_Plan.md#3d-d1-p06--kiểm-thử-tổng-hợp-và-bàn-giao-ngày-1); đủ dependency, phạm vi10lab; chưa được giao/chưa thực hiện |
 
 D24/D25 (2026-11-29): Phase4 local được giao; LMS cũ DEFERRED. Ngoại lệ D23 mở rộng Phase4 đúng DB test cũ, không production/hosted/deploy. P01-04 giữ BLOCKED.
