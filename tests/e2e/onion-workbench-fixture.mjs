@@ -1,11 +1,7 @@
 // Test-only viewer. No public route, no production UI integration, no action API.
 export async function installWorkbenchHarness(page) {
-  await page.evaluate(async () => {
-    const { THREE, OrbitControls } = await import('/vendor/three.js');
-    const { createSceneEngine } = await import('/js/simulation3d/core/scene-engine.js');
-    const { createOnionWorkbench } = await import('/js/simulation3d/experiments/onion-workbench.js');
-    const style = document.createElement('style');
-    style.textContent = `
+  // Serve test CSS as a same-origin resource so the harness obeys production CSP.
+  const css = `
       #onion-workbench-harness { margin:16px auto;max-width:1140px;padding:20px;background:#fff;color:#183b3c;border:1px solid #c4d7cf;border-radius:16px;font-family:system-ui,sans-serif; }
       #onion-workbench-harness h1 {font-size:clamp(20px,3vw,30px);margin:6px 0 8px}
       #onion-workbench-harness p {margin:6px 0 14px;line-height:1.5}
@@ -16,6 +12,13 @@ export async function installWorkbenchHarness(page) {
       #onion-workbench-status {font-size:12px;color:#46665e}
       @media(max-width:600px){#onion-workbench-harness{margin:8px;padding:12px}#onion-workbench-container{aspect-ratio:1}}
     `;
+  await page.route('**/__test-workbench.css', (route) => route.fulfill({ status: 200, contentType: 'text/css', body: css }));
+  await page.evaluate(async () => {
+    const { THREE, OrbitControls } = await import('/vendor/three.js');
+    const { createSceneEngine } = await import('/js/simulation3d/core/scene-engine.js');
+    const { createOnionWorkbench } = await import('/js/simulation3d/experiments/onion-workbench.js');
+    const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = '/__test-workbench.css';
+    await new Promise((resolve, reject) => { style.onload = resolve; style.onerror = reject; document.head.append(style); });
     const section = document.createElement('section'); section.id = 'onion-workbench-harness';
     const eyebrow = document.createElement('p'); eyebrow.textContent = 'BIOLAB / GÓC THỰC HÀNH'; eyebrow.style.cssText = 'font-size:11px;letter-spacing:2px;color:#4c7a70;font-weight:700';
     const title = document.createElement('h1'); title.textContent = 'Quan sát biểu bì hành';
@@ -26,7 +29,7 @@ export async function installWorkbenchHarness(page) {
     const legend = document.createElement('ul'); legend.id = 'onion-workbench-legend'; legend.setAttribute('aria-label', 'Dụng cụ trên bàn');
     const status = document.createElement('p'); status.id = 'onion-workbench-status';
     section.append(eyebrow, title, description, toolbar, container, legend, status);
-    document.head.append(style); document.body.prepend(section);
+    document.body.prepend(section);
     const records = []; let current;
     function mountMain() {
       current?.engine.dispose();

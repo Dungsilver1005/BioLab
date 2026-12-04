@@ -1,6 +1,7 @@
 // This adapter is deliberately lightweight: no Three.js imports on the 2D path.
 import { LAB_PREVIEW_CATALOG } from './lab-preview-catalog.js';
 import { createPracticeController } from './practice-controller.js';
+import { reportSceneFailure } from './scene-diagnostics.js';
 export const supportsLab3d = (slug) => Object.hasOwn(LAB_PREVIEW_CATALOG, slug);
 
 const loadPreview = async (slug) => {
@@ -20,7 +21,10 @@ export function createPreviewController({ container, slug, load = loadPreview, o
   let mode = '2d', generation = 0, destroyed = false, engine;
   let cameraTarget = [0, .5, 0];
   const notify = (loading = false, message = '') => onChange({ mode, loading, message });
-  function release() { const previous = engine; engine = undefined; previous?.dispose(); }
+  function release() {
+    const previous = engine; engine = undefined;
+    try { previous?.dispose(); } catch (error) { reportSceneFailure(error, 'preview dispose'); }
+  }
   function select2d(message = '') {
     if (destroyed) return;
     generation++;
@@ -37,14 +41,14 @@ export function createPreviewController({ container, slug, load = loadPreview, o
     try {
       const { createSceneEngine, createContent } = await load(slug);
       if (!live()) return;
-      engine = createSceneEngine(container, { onError(error) { if (live()) select2d(failureMessage(error)); } });
+      engine = createSceneEngine(container, { onError(error) { if (live()) { reportSceneFailure(error, 'preview runtime'); select2d(failureMessage(error)); } } });
       const content = createContent();
       engine.mountContent(content.root);
       engine.configureCamera?.(content.camera);
       cameraTarget = content.camera?.target ?? [0, .5, 0];
       if (!live()) { release(); return; }
       notify();
-    } catch (error) { if (live()) select2d(failureMessage(error)); }
+    } catch (error) { if (live()) { reportSceneFailure(error, 'preview load/mount'); select2d(failureMessage(error)); } }
   }
   notify();
   return {

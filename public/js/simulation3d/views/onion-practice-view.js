@@ -83,7 +83,7 @@ export function mountPracticeView(container, { controller, onFatal = () => {} })
         if (event.error) settledFeedback = { message: event.error.message, kind: 'error' };
         if (event.pending && !event.error) { feedback.textContent = 'Đang đồng bộ tiến trình…'; feedback.dataset.kind = 'pending'; }
         else if (settledFeedback) { feedback.textContent = settledFeedback.message; feedback.dataset.kind = settledFeedback.kind; }
-        if (event.faulted && !fatalPending) { fatalPending = true; queueMicrotask(() => fatal({ code: 'BRIDGE_VISUAL_FAILED' })); }
+        if (event.faulted && !fatalPending) { fatalPending = true; queueMicrotask(() => fatal(event.error ?? { code: 'BRIDGE_VISUAL_FAILED' })); }
       } });
     unsubscribe = controller.subscribe(render);
     listen(root, 'click', (event) => {

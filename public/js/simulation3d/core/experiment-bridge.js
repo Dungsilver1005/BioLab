@@ -37,8 +37,8 @@ export function createExperimentBridge({ controller, experimentId, version = 1, 
         owned = false;
       }
       publish(event.type === 'error' ? event.error : null);
-    } catch {
-      rollback(); faulted = true; visual.dispose(); publish({ code: 'BRIDGE_VISUAL_FAILED', message: 'Chưa thể đồng bộ cảnh 3D. Bạn có thể tiếp tục thực hành 2D.' });
+    } catch (cause) {
+      rollback(); faulted = true; visual.dispose(); publish({ code: 'BRIDGE_VISUAL_FAILED', message: 'Chưa thể đồng bộ cảnh 3D. Bạn có thể tiếp tục thực hành 2D.', cause });
     }
   }
   async function submit(intent) {
@@ -59,8 +59,8 @@ export function createExperimentBridge({ controller, experimentId, version = 1, 
       owned = true; visual.prepareSubmit?.(intent); publish();
       const result = await controller.dispatch(action);
       return !disposed && current === controller.getState().generation ? result : undefined;
-    } catch {
-      rollback(); faulted = true; visual.dispose(); publish({ code: 'BRIDGE_VISUAL_FAILED', message: 'Chưa thể đồng bộ cảnh 3D. Bạn có thể tiếp tục thực hành 2D.' });
+    } catch (cause) {
+      rollback(); faulted = true; visual.dispose(); publish({ code: 'BRIDGE_VISUAL_FAILED', message: 'Chưa thể đồng bộ cảnh 3D. Bạn có thể tiếp tục thực hành 2D.', cause });
     } finally {
       if (!disposed) { owned = reserved = false; rollback(); publish(); }
     }
