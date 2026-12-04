@@ -38,7 +38,7 @@ export function mountConfiguredPractice(container, { controller, onFatal = () =>
         panel.inert = !event.canInteract;
         if (event.error) settled = event.error.message;
         feedback.textContent = event.pending ? 'Đang đồng bộ tiến trình…' : settled;
-        if (event.faulted && !fatalPending) { fatalPending = true; queueMicrotask(() => fatal({ code: 'BRIDGE_VISUAL_FAILED' })); }
+        if (event.faulted && !fatalPending) { fatalPending = true; queueMicrotask(() => fatal(event.error ?? { code: 'BRIDGE_VISUAL_FAILED' })); }
       } });
     unsubscribe = controller.subscribe((event) => {
       if (disposed || !event.snapshot || !['snapshot', 'result', 'error'].includes(event.type)) return;

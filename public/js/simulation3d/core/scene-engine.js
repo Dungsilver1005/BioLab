@@ -68,9 +68,7 @@ export function createSceneEngine(container, options = {}, platform = {}) {
   let renderer, controls, observer, frame = null, disposed = false, visible = false, initialized = false;
   let content = null, owned = true;
   const canvas = document.createElement('canvas');
-  canvas.style.display = 'block';
-  canvas.style.width = '100%';
-  canvas.style.height = '100%';
+  canvas.className = 'scene-canvas';
   canvas.setAttribute('aria-label', 'Cảnh mô phỏng 3D');
   // Capture renderer-owned canvas listeners, including partial construction failure.
   const rendererListeners = [];

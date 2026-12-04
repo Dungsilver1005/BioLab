@@ -8,17 +8,23 @@ const browser = await chromium.launch({ headless: true, ...(process.env.BIOLAB_B
 const base = process.env.BIOLAB_BASE_URL || 'http://127.0.0.1:5056';
 const catalog = JSON.parse(await readFile('data/experiments.json', 'utf8')).experiments;
 const results = [], requests = [], errors = [], checks = [];
+const expectedDiagnostics = [];
 const heavy = (url) => /\/vendor\/three\.js|\/simulation3d\//.test(url);
 const deferred = () => { let resolve; const promise = new Promise((r) => { resolve = r; }); return { promise, resolve }; };
 const settle = (p) => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 const ready = (p) => p.waitForFunction(() => document.querySelector('#app')?.getAttribute('aria-busy') === 'false' && document.querySelector('.simulation-placeholder')?.getAttribute('aria-busy') === 'false');
 const two = (p) => p.locator('[data-mode="2d"]');
-async function open(mobile = false) {
+async function open(mobile = false, injectedFailure = false) {
   const context = await browser.newContext(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 } : { viewport: { width: 1440, height: 1050 } });
   const page = await context.newPage(), trace = [];
   page.on('request', (r) => { const row = { url: r.url(), method: r.method() }; trace.push(row); requests.push(row); });
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  page.on('console', (m) => {
+    if (m.type() !== 'error' || /favicon|Failed to load resource/.test(m.text())) return;
+    if ((mobile && m.text().startsWith('[BioLab 3D] preview runtime (WEBGL_CONTEXT_LOST)'))
+      || (injectedFailure && m.text().startsWith('[BioLab 3D] preview load/mount'))) expectedDiagnostics.push(m.text());
+    else errors.push(m.text());
+  });
   await observePreview(page); return { context, page, trace };
 }
 async function library(page, slug) {
@@ -132,7 +138,7 @@ try {
   for (const slug of ['mitosis-model', 'lung-ventilation', 'cell-comparison', 'seed-germination']) { await f.page.evaluate((slug) => { location.hash = '#/lab/' + slug; }, slug); await ready(f.page); await enter(f.page); await content(f.page, slug); }
   await f.page.evaluate(() => { location.hash = '#/experiments'; }); await f.page.locator('.experiment-card').first().waitFor(); await cleanup(f.page, true); await f.context.close(); checks.push('delayed scene cancellation and cross-lab teardown');
   for (const failure of ['scene-import', 'no-webgl2']) {
-    const f = await open();
+    const f = await open(false, true);
     if (failure === 'scene-import') await f.page.route('**/js/simulation3d/experiments/ventilation-scene.js', (route) => route.abort());
     else await f.page.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...args) { return kind === 'webgl2' ? null : get.call(this, kind, ...args); }; });
     await library(f.page, 'lung-ventilation'); await firstAction(f.page, 'lung-ventilation'); const before = await snapshot(f.page); await f.page.locator('[data-mode="3d"]').click();
@@ -141,6 +147,7 @@ try {
   }
   assert.equal(requests.filter((r) => /\/api\/attempts/.test(r.url)).length, 0);
   assert.ok(requests.every((r) => new URL(r.url).origin === new URL(base).origin)); assert.deepEqual(errors, []);
-  await writeFile('test-results/all-labs-3d-results.json', JSON.stringify({ browser: browser.version(), results, checks, requests, errors }, null, 2));
+  assert.equal(expectedDiagnostics.length, 12); // Ten context losses + two injected initialization failures.
+  await writeFile('test-results/all-labs-3d-results.json', JSON.stringify({ browser: browser.version(), results, checks, requests, errors, expectedDiagnostics }, null, 2));
   console.log(`PASS all 10 labs; ${requests.length} same-origin requests, zero guest attempts, zero page/console errors`);
 } finally { await browser.close(); }

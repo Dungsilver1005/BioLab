@@ -46,7 +46,12 @@ try {
   for (const [id, plan] of Object.entries(plans)) {
     const c = await browser.newContext({ viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce' }), page = await c.newPage(), failures = [];
     page.on('pageerror', (e) => failures.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('503') && !m.location().url.endsWith('/favicon.ico')) failures.push(m.text()); });
+    const expectedDiagnostics = [];
+    page.on('console', (m) => {
+      if (m.type() !== 'error' || m.text().includes('503') || m.location().url.endsWith('/favicon.ico')) return;
+      if (m.text().startsWith('[BioLab 3D] practice runtime (WEBGL_CONTEXT_LOST)')) expectedDiagnostics.push(m.text());
+      else failures.push(m.text());
+    });
     await observePreview(page); await observeLabController(page);
     const mock = await installPracticeStudentMock(page, id);
     await page.goto(`${base}/#/lab/${id}`); await page.locator('.sim-workbench').waitFor(); await enter(page);
@@ -61,7 +66,8 @@ try {
     await page.locator('.simulation-placeholder:not([hidden])').waitFor(); assert.deepEqual(await state(page), confirmed);
     await perform(page, plan, plan.happy[1], false, '2d');
     await page.evaluate(() => { location.hash = '#/experiments'; }); await page.locator('#cards').waitFor(); await cleanup(page); assert.deepEqual(failures, []);
-    results.push({ id, check: 'student protocol mock: pending modes/exact retry/one log/contextloss/2D continuation', atlas: 'NOT RUN' });
+    assert.equal(expectedDiagnostics.length, 1);
+    results.push({ id, check: 'student protocol mock: pending modes/exact retry/one log/contextloss/2D continuation', atlas: 'NOT RUN', expectedDiagnostics });
     await c.close(); console.log(`PASS ${id} protocol mock exact retry/one log/pending modes/contextloss/2D/cleanup`);
 
     const f = await browser.newContext(), fp = await f.newPage(), diagnostics = [];

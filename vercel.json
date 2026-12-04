@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "flask",
+  "buildCommand": "npm ci --include=dev && npm run build:vendor",
   "functions": {
     "app.py": {
       "maxDuration": 10,

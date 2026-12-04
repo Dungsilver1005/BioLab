@@ -121,5 +121,10 @@ Ngoại lệ D23 (user duyệt 2026-11-29): credential hiện có được dùng
 | D2-P08-T05 | DONE | D2-P08-T04 | JS191/Python256+40AtlasSKIP/build/18browser scripts final PASS;2initial timeouts/rerun documented; QA18ảnh/diff/UTF8PASS |
 | 3D-D2-P09 | TODO | 3D-D2-P07,3D-D2-P08 | NOT READY: P08 offlineDONE nhưng P07 persistence còn DEFERRED/BLOCKED; chưa thực hiệnP09 |
 | HARNESS-AUTO-01 | DONE | Người dùng giao riêng | Harness PowerShell/Python stdlib; schema/state/lock/log/handoff + independent replay/read-only review; mock46 PASS/0SKIP, PowerShell dry-run9task PASS; không chạy P04–P09; [hướng dẫn](../../scripts/task-harness/README.md) |
+| PROD3D-P01 | BLOCKED | User task FIX PRODUCTION 3D LOADING ERRORS | Root cause xác nhận: vendor Three bị ignore/untracked, Vercel thiếu buildCommand; code fix/build/HTTP200/ESM local PASS; hosted deployment mới chưa có |
+| PROD3D-P02 | DONE | User task | SVG specimen + canvas dùng CSS class; CSP giữ nguyên; Chrome10lab strict CSP/0violation PASS |
+| PROD3D-P03 | DONE | User task | Import/runtime/dispose diagnostics Error/message/stack/cause; undefined/null rejection tests PASS; 193JS PASS |
+| PROD3D-P04 | BLOCKED | PROD3D-P01/P02/P03 | Local: 193JS/257Python+40AtlasSKIP/19browser suites PASS;10/10 real WebGL Preview+practice/reset/resume/dispose; thiếu linked Vercel settings + deployment mới; [evidence](../tasks/production-3d-loading-EVIDENCE.md) |
+| PROD3D-P05 | IN_PROGRESS | User task | Branch fix/3d-production-loading từ origin/main9b26d35; local regression PASS, chuẩn bị commit/push; không merge/deploy |
 
 D24/D25 (2026-11-29): Phase4 local được giao; LMS cũ DEFERRED. Ngoại lệ D23 mở rộng Phase4 đúng DB test cũ, không production/hosted/deploy. P01-04 giữ BLOCKED.

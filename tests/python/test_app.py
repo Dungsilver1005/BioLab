@@ -30,6 +30,7 @@ def test_local_entry_and_health(client):
     "/js/simulation3d/experiments/onion-workbench.js",
     "/js/simulation3d/views/lab3d-view.js",
     "/js/views/lab-mode-view.js",
+    "/js/views/scene-diagnostics.js",
     "/js/views/lab-preview-catalog.js",
     "/js/simulation3d/assets/biology-manifest.js",
     "/js/simulation3d/assets/biology-models.js",

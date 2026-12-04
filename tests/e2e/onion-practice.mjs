@@ -21,7 +21,8 @@ async function open({ mobile = false, student = false, failure = false } = {}) {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
     if (m.type() !== 'error' || m.location().url.endsWith('/favicon.ico')) return;
-    if ((student && m.text().includes('503')) || failure) expectedErrors.push(m.text()); else errors.push(m.text());
+    if ((student && m.text().includes('503')) || failure
+      || (mobile && m.text().startsWith('[BioLab 3D] practice runtime (WEBGL_CONTEXT_LOST)'))) expectedErrors.push(m.text()); else errors.push(m.text());
   });
   await observeLabController(page); await observePreview(page);
   const mock = student ? await installPracticeStudentMock(page) : null;
