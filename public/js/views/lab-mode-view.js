@@ -1,5 +1,6 @@
 // This adapter is deliberately lightweight: no Three.js imports on the 2D path.
 import { LAB_PREVIEW_CATALOG } from './lab-preview-catalog.js';
+import { createPracticeController } from './practice-controller.js';
 export const supportsLab3d = (slug) => Object.hasOwn(LAB_PREVIEW_CATALOG, slug);
 
 const loadPreview = async (slug) => {
@@ -73,11 +74,14 @@ export function createPreviewController({ container, slug, load = loadPreview, o
 export function mountLab3dView(view2d, slug, options = {}) {
   if (!supportsLab3d(slug)) return () => {};
   const document = view2d.ownerDocument;
+  const practice = options.practice && options.labController ? options.practice : null;
+  let mode = '2d';
   const shell = document.createElement('div');
   shell.className = 'lab-view-adapter';
   shell.innerHTML = `<div class="lab-view-modes" role="group" aria-label="Chế độ mô phỏng">
     <button type="button" class="button button-light" data-mode="2d" aria-pressed="true">Thực hành 2D</button>
     <button type="button" class="button button-light" data-mode="3d" aria-pressed="false">Xem trước 3D</button>
+    ${practice ? '<button type="button" class="button button-light" data-mode="practice" aria-pressed="false">Thực hành 3D</button>' : ''}
     </div><p class="lab-view-status small" role="status" aria-live="polite"></p>
     <section class="lab-preview" aria-label="Xem trước thí nghiệm 3D" hidden>
       <p class="lab-preview-notice">Xem trước 3D — thực hành và chấm điểm trong chế độ 2D.</p>
@@ -85,7 +89,7 @@ export function mountLab3dView(view2d, slug, options = {}) {
       <div class="lab-preview-canvas" tabindex="0" role="group" aria-label="Điều khiển camera 3D" aria-describedby="lab-camera-help"></div>
       <div class="lab-preview-actions"><button type="button" class="button button-light" data-camera-reset>Đặt lại góc nhìn</button><button type="button" class="button button-light" data-return-2d>Quay lại 2D</button></div>
       <p class="small lab-preview-inventory"></p>
-    </section>`;
+    </section>${practice ? '<section class="lab-practice" aria-label="Thực hành thí nghiệm 3D" hidden><div class="lab-practice-content"></div><div class="lab-preview-actions"><button type="button" class="button button-light" data-practice-return-2d>Quay lại 2D</button></div></section>' : ''}`;
   view2d.before(shell);
   shell.querySelector('.lab-preview-inventory').textContent = `${LAB_PREVIEW_CATALOG[slug]} Cảnh minh họa cố định, không phản ánh tiến độ 2D. Chưa hỗ trợ thao tác thực hành trong 3D.`;
   const preview = shell.querySelector('.lab-preview');
@@ -94,23 +98,28 @@ export function mountLab3dView(view2d, slug, options = {}) {
   const two = shell.querySelector('[data-mode="2d"]');
   const three = shell.querySelector('[data-mode="3d"]');
   const reset = shell.querySelector('[data-camera-reset]');
-  const controller = createPreviewController({ container, slug, ...options, onChange({ mode, loading, message }) {
-    const active = mode === '3d';
-    const restoreFocus = !active && preview.contains(document.activeElement);
-    view2d.hidden = active;
-    preview.hidden = !active;
+  const practiceButton = shell.querySelector('[data-mode="practice"]'), practicePane = shell.querySelector('.lab-practice');
+  function display(next, loading, message) {
+    const restoreFocus = next === '2d' && mode !== '2d' && (Boolean(message) || preview.contains(document.activeElement) || practicePane?.contains(document.activeElement));
+    mode = next; view2d.hidden = mode !== '2d'; preview.hidden = mode !== '3d';
+    if (practicePane) { practicePane.hidden = mode !== 'practice'; practicePane.setAttribute('aria-busy', String(mode === 'practice' && loading)); }
     shell.dataset.viewMode = mode;
-    two.setAttribute('aria-pressed', String(!active));
-    three.setAttribute('aria-pressed', String(active));
-    preview.setAttribute('aria-busy', String(loading));
-    reset.disabled = loading;
-    status.textContent = message || (loading ? 'Đang tải cảnh thí nghiệm 3D…' : '');
-    status.hidden = !status.textContent;
+    two.setAttribute('aria-pressed', String(mode === '2d')); three.setAttribute('aria-pressed', String(mode === '3d'));
+    practiceButton?.setAttribute('aria-pressed', String(mode === 'practice'));
+    preview.setAttribute('aria-busy', String(mode === '3d' && loading)); reset.disabled = loading;
+    status.textContent = message || (loading ? 'Đang tải cảnh thí nghiệm 3D…' : ''); status.hidden = !status.textContent;
     if (restoreFocus) two.focus({ preventScroll: true });
+  }
+  const controller = createPreviewController({ container, slug, ...options, onChange({ mode, loading, message }) {
+    if (mode === '3d' || shell.dataset.viewMode !== 'practice') display(mode, loading, message);
   } });
+  const practiceController = practice ? createPracticeController({ container: practicePane.querySelector('.lab-practice-content'),
+    controller: options.labController, load: practice.load, failureMessage,
+    onChange({ active, loading, message }) { if (active || mode === 'practice') display(active ? 'practice' : '2d', loading, message); } }) : null;
   const click = (event) => {
-    if (event.target.closest('[data-mode="3d"]')) controller.select3d();
-    if (event.target.closest('[data-mode="2d"], [data-return-2d]')) controller.select2d();
+    if (event.target.closest('[data-mode="3d"]')) { practiceController?.select2d(); controller.select3d(); }
+    if (event.target.closest('[data-mode="practice"]')) { controller.select2d(); practiceController?.select3d(); }
+    if (event.target.closest('[data-mode="2d"], [data-return-2d], [data-practice-return-2d]')) { controller.select2d(); practiceController?.select2d(); }
     if (event.target.closest('[data-camera-reset]')) controller.resetCamera();
   };
   const keydown = (event) => {
@@ -123,6 +132,7 @@ export function mountLab3dView(view2d, slug, options = {}) {
   return () => {
     if (disposed) return;
     disposed = true;
+    practiceController?.dispose();
     controller.dispose();
     shell.removeEventListener('click', click);
     container.removeEventListener('keydown', keydown);

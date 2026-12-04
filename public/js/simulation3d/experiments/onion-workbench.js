@@ -32,7 +32,8 @@ export function createOnionWorkbench() {
   for (const x of [-2.9, 2.9]) for (const z of [-1.85, 1.85]) board('table-leg', [0.14, 0.9, 0.14], [x, -0.7, z], trim);
   // Flat work zones are part of the surface, not extra inventory or obstacles.
   const zone = new THREE.MeshStandardMaterial({ color: 0xc4d7cf, roughness: 0.9 });
-  board('preparation-zone', [2.6, 0.002, 1.2], [0.65, -0.001, 0.65], zone);
+  // Keep the zone's top just above the table to avoid coplanar depth flicker.
+  board('preparation-zone', [2.6, 0.002, 1.2], [0.65, 0, 0.65], zone);
   const registry = new Map();
   for (const id of ASSET_IDS) {
     const object = ASSET_FACTORIES[id]();

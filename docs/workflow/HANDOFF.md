@@ -1,30 +1,27 @@
-# HANDOFF — 3D-D1-P05X DONE (2026-12-04)
+# HANDOFF — 3D-D2-P08 DONE offline (2026-12-05)
 
-- P05X-T01–T06 DONE; AC-01–10 PASS. P06 READY theo dependency, phạm vi10lab; chưa được giao/chưa thực hiện.
-- Branch feature/3d-lab, HEAD c39b0dfffbb09595a71d76fa5e65e94ad12cd165; giữ dirty work P01–P05, chưa commit/push/merge/deploy/DB thật.
-- Baseline P05 nghiệm thu lại trước mở rộng: build PASS, JS83 PASS, Python180 PASS+40 Atlas SKIP;7browser suites PASS.
-- Audit mapping10records từ catalog/seed/inventory/reducer/views trong docs/tasks/3d-day1/3D-D1-P05X.md.
-- Chung Scene Engine/factories/adapter. Registry slug→lazy đúng1scene;9modules mới, onion P04 giữ nguyên.
-- UI metadata nhẹ views/lab-preview-catalog.js; initial2D không tải bất kỳ simulation3d module hoặc Three.js.
-- 20factories mới+manifest/anchors/provenance/license, tái dùng7P04; mô hình phóng đại và preview cố định ghi rõ.
-- Core thêm configureCamera(position/target/saveState); defaults P03 giữ nguyên, keyboard theo target riêng.
-- Controller/view2D/transport/attempt/pending/retry không remount; toggle chỉ hidden, không action API.
-- Token generation chống import/callback cũ; fallback dynamic import/noWebGL2/renderer/contextlost giữ tiến độ.
-- Geometry/material/texture sở hữu riêng từng root; nhãn Sprite clone quad, không dùng shared ArrowHelper.
-- npm.cmd run build:vendor PASS; npm.cmd test89 PASS/0FAIL/0SKIP (baseline83); Python194 PASS/40 intentional Atlas SKIP,5.82s.
-- Chrome158.0.8127.89: vendor3d/onion/photosynthesis/phase01/scene-engine/onion-workbench/lab-modes7suites PASS.
-- phase02/phase04/library04 bổ sung PASS; full2D của7lab mới vẫn complete/reset/keyboard/touch/320 PASS.
-- all-labs-3d.mjs PASS10/10: library→valid2D→preview/camera→same2D;1440/768/390/320;mouse/keyboard/native touch/pinch/reset.
-- Mỗi lab4desktop cycles+10rapidtoggle; contextlost thực đủ10lab; sceneimportpending→route khác không mount muộn.
-- Network1067requests same-origin;initial0Three/0simulation3d;freshcontext đúng1scenemodule;guest0attempt/toggle0mutation.
-- Student mock P05 giữ attempt/snapshot/seq/pending503/retry/logout;0request do toggle. Không chứng nhận Atlas thực.
-- 40desktop engines:canvas0/RAF0/listeners0/geometry+material+texture disposal đủ/renderer memory0. Mobile/crosslab/fallback cleanup PASS.
-- Preview measured543–1116ms ở lần cuối, không phải benchmark/SLA;drawcalls18–131,triangles3216–53466;DPR<=2.
--20production screenshots từ preview-screenshots.mjs PASS và đã xem;test-results/all-labs-<slug>-desktop.png và-mobile.png.
-- RawJSON test-results/all-labs-3d-results.json;logs p05x-<suite>.log và baseline logs p05-baseline-<suite>.log;artifacts ignored.
--20files mới/13files sửa so với P05, danh sách đầy đủ+AC+metrics+20ảnh trong EVIDENCE mụcP05X;không sửa nghiệp vụ/DB/reducer/2Dflow/dependency.
-- Static whitelist chỉ14exact additions;Python local200/production404 guards đầy đủ. git diff --check và new-source UTF8/whitespace PASS.
-- Server offline riêng http://127.0.0.1:5056/#/experiments (session71505),health ok;direct /#/lab/<slug>,bấm Xem trước3D.
-- Restart/E2E env scrub commands trong EVIDENCE;không.env/seed/migration/LLM/Atlas;không dừng server khác.
-- Giới hạn:3D preview minh họa,không thực hành/chấm điểm3D;Chrome mobile emulation,chưa vật lý/Safari/hosted/benchmark dài hạn.
-- Hosted gate P01-04 cũ vẫn BLOCKED riêng. Dừng chờ nghiệm thu P05X;không tự thực hiện P06/ngày2.
+- Branch feature/3d-lab; scope offline được user duyệt rõ. Chờ user review P08.
+- T01–T05 DONE; L01–L09 DONE;10/10 workflow thực hành offline gồm pilot giữ nguyên.
+- P07_OFFLINE_ACCEPTANCE DONE: pilot rerun5groups/399requests/0errors, sharedJS46PASS.
+- P07_ATLAS_PERSISTENCE DEFERRED/NOT RUN; P07/T04 tổng thể vẫn BLOCKED.
+- Không bật Atlas/seed/production; không sửa reducer/grade/auth/API/transaction/dependencies.
+- Mới9lab definitions + shared practice-definition/session/view và practice-models.
+- Cùng controller/transport/attempt với2D; lab-specific controls/observations dùng lại2D.
+- Registry lazy10lab; local static thêm13exact paths, hosted404; CSS chỉ1rule mới.
+- npm.cmd test:191PASS/0FAIL/0SKIP; pytest tests/python:256PASS/40AtlasSKIP; buildPASS.
+- Final browser18scripts có runs PASS:9lab practice18groups, isolation19groups, pilot5groups,
+  - cả10lab2D/10preview/lab-modes/core/selection/drag/snap/effects/bridge/vendor/scene/workbench.
+- Mỗi lab mới: native mouse1440/touch390/320, wrong+happy95=full2Dparity, reset/happy100,
+  - modes/route/console0/mutations0/listeners0/RAF0/GPU0; real snap anchors/visuals unit PASS.
+- Student per-lab exactretry/one-log/pending modes/contextloss dùng protocol mock rõ nguồn.
+- Hai timeout30s trong chain: last assetfail page và initial preview catalog; exact rerunPASS,
+  - không đổi timeout/assertion; nguyên nhân chưa chốt, log failure được giữ trong evidence.
+- Đã xem18ảnh mới; touch là Chrome emulation, chưa thiết bị vật lý/Safari/hosted.
+- Evidence: docs/tasks/3d-phase2/P08_EVIDENCE.md; inventory P08_INVENTORY.md đầy đủ10lab.
+- Artifacts ignored: test-results/d2-p08-*.log, p08-practice/isolation-results.json, p08-*.png.
+- Test mới: remaining-practice.test.js; remaining-practice{,-helpers,-plans}.mjs;
+  - practice-isolation.mjs; mở rộng static/version tests và observer AbortSignal tracking.
+- Giữ dirty changes P01–P07/README/harness; không commit/push/merge/deploy.
+- Local review http://127.0.0.1:5069/#/experiments, persistence=false, session37032.
+- Baseline server5068 của lượt này đã dừng; không dừng server của người dùng.
+- P09 TODO/NOT READY: P07 full persistence gate chưa DONE; không thực hiện P09.

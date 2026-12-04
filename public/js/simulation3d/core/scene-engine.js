@@ -35,7 +35,8 @@ function disposeContent(root) {
 
 /**
  * Reusable Y-up scene; no application/router/reducer dependencies.
- * options: background, maxPixelRatio (capped at 2), onError(error).
+ * options: background, maxPixelRatio (capped at 2), onError(error),
+ * onFrame(nowMs) in the existing loop, onDispose() before borrowed consumers lose content.
  * Third argument is a narrow platform seam for lifecycle tests, not an app API.
  * Init errors throw SceneEngineError; terminal runtime errors dispose then notify.
  * scene/camera are exposed for inspection. Mount content through mountContent only.
@@ -82,6 +83,7 @@ export function createSceneEngine(container, options = {}, platform = {}) {
     if (disposed) return;
     disposed = true;
     stop();
+    try { options.onDispose?.(); } catch { /* Consumer cleanup cannot prevent owner cleanup. */ }
     observer?.disconnect();
     window.removeEventListener('resize', resize);
     document.removeEventListener('visibilitychange', visibilityChanged);
@@ -112,11 +114,13 @@ export function createSceneEngine(container, options = {}, platform = {}) {
   function schedule() {
     if (!disposed && visible && !document.hidden && frame === null) frame = requestFrame(render);
   }
-  function render() {
+  function render(nowMs) {
     frame = null;
     if (disposed || !visible || document.hidden) return;
     try {
       controls.update();
+      options.onFrame?.(Number.isFinite(nowMs) ? nowMs : window.performance?.now?.() ?? 0);
+      if (disposed) return;
       renderer.render(scene, camera);
       schedule();
     } catch (cause) { fail(new SceneEngineError('RENDER_FAILED', cause)); }
@@ -201,7 +205,8 @@ export function createSceneEngine(container, options = {}, platform = {}) {
     container.appendChild(canvas);
     resize();
     initialized = true;
-    return { scene, camera, mountContent, configureCamera, resetCamera, resize, dispose };
+    return { scene, camera, mountContent, configureCamera, resetCamera, resize, dispose,
+      getInteractionContext: () => disposed ? null : Object.freeze({ scene, camera, domElement: canvas, controls }) };
   } catch (cause) {
     dispose();
     throw cause instanceof SceneEngineError ? cause : new SceneEngineError('INITIALIZATION_FAILED', cause);

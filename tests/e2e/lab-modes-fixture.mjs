@@ -10,7 +10,12 @@ export async function observePreview(page) {
       const capture = typeof options === 'boolean' ? options : !!options?.capture;
       const owned = /\/vendor\/three\.js|\/js\/simulation3d\/|\/views\/lab-mode-view\.js/.test(new Error().stack);
       const rows = window.__previewListeners;
-      if (owned && !rows.some((r) => r.target === this && r.type === type && r.fn === fn && r.capture === capture)) rows.push({ target: this, type, fn, capture });
+      if (owned && !rows.some((r) => r.target === this && r.type === type && r.fn === fn && r.capture === capture)) {
+        const row = { target: this, type, fn, capture }; rows.push(row);
+        // Browsers remove signal-owned listeners internally without calling the
+        // JS removeEventListener wrapper. Observe that real teardown as well.
+        if (options?.signal) add.call(options.signal, 'abort', () => { const i = rows.indexOf(row); if (i >= 0) rows.splice(i, 1); }, { once: true });
+      }
       return add.call(this, type, fn, options);
     };
     EventTarget.prototype.removeEventListener = function (type, fn, options) {

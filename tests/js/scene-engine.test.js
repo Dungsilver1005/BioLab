@@ -57,6 +57,25 @@ test('import is inert without browser globals; invalid container has controlled 
   assert.throws(() => createSceneEngine(null), (error) => error instanceof SceneEngineError && error.code === 'INVALID_CONTAINER');
 });
 
+test('borrowed interaction context and frame/dispose hooks reuse the single loop and release consumers before model resources', () => {
+  const f = fixture(), order = [], engine = f.create({ onFrame(now) { assert.equal(Number.isFinite(now), true); order.push('frame'); },
+    onDispose() { order.push('consumer'); } });
+  const context = engine.getInteractionContext(); assert.ok(Object.isFrozen(context)); assert.equal(context.scene, engine.scene);
+  assert.equal(context.domElement, f.canvases[0]); assert.equal(context.camera, engine.camera); assert.equal(context.controls.target.isVector3, true);
+  const root = new THREE.Group(), geometry = new THREE.BoxGeometry(); root.add(new THREE.Mesh(geometry, new THREE.MeshBasicMaterial()));
+  geometry.addEventListener('dispose', () => order.push('geometry')); engine.mountContent(root);
+  f.tick(); assert.equal(f.frames.size, 1); engine.dispose(); engine.dispose();
+  assert.deepEqual(order, ['frame', 'consumer', 'geometry']); assert.equal(engine.getInteractionContext(), null);
+});
+
+test('frame hook failure or disposal cannot schedule/render after teardown; failing consumer cleanup does not block GPU disposal', () => {
+  let engine;
+  const f = fixture(); engine = f.create({ onFrame() { engine.dispose(); }, onDispose() { throw Error('consumer cleanup'); } });
+  f.tick(); assert.equal(f.counts.renders, 0); assert.equal(f.frames.size, 0); assert.equal(f.counts.rendererDisposals, 1);
+  const errors = [], g = fixture(), broken = g.create({ onFrame() { throw Error('private'); }, onError: (e) => errors.push(e.code) });
+  g.tick(); assert.deepEqual(errors, ['RENDER_FAILED']); assert.equal(broken.getInteractionContext(), null); assert.equal(g.frames.size, 0);
+});
+
 test('per-experiment camera config saves target and resets with the shared controls', () => {
   const f = fixture(), engine = f.create();
   engine.configureCamera({ position: [6, 5, 8], target: [0, 1.1, 0] });

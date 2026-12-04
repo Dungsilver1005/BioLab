@@ -7,6 +7,25 @@
 .lab-preview-canvas { width: 100%; aspect-ratio: 1.4; min-width: 0; overflow: hidden; border-radius: 9px; background: #f1f5f9; margin-bottom: 1rem; }
 .lab-preview-actions .button { flex: 1 1 auto; }
 .simulation-panel .simulation-placeholder[hidden], .lab-preview[hidden] { display: none; }
+.lab-practice[hidden] { display: none; }
+.lab-practice { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: #f4f8f5; }
+.practice-notice { font-weight: 650; color: var(--dark); }
+.practice-hint { border-left: 4px solid var(--green); padding: .6rem; background: #e6f0e9; }
+.practice-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .65fr); gap: 1rem; }
+.practice-layout > * { min-width: 0; }
+.practice-canvas { width: 100%; aspect-ratio: 1.05; overflow: hidden; border-radius: 9px; background: #f1f5f9; }
+.configured-practice .practice-canvas { aspect-ratio: 1.4; }
+.practice-selection, .practice-snap { min-height: 2em; margin: .4rem 0; }
+.practice-snap { color: #276537; }
+.practice-observation { padding: .6rem; background: white; border: 1px solid var(--border); border-radius: 9px; }
+.practice-observation canvas { display: block; width: 100%; max-width: 360px; height: auto; margin: auto; }
+.practice-objectives, .practice-focus { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+.practice-objectives .button, .practice-focus .button { flex: 1 1 auto; padding: .4rem .55rem; }
+.practice-objectives [aria-pressed="true"] { background: var(--green); color: white; }
+.practice-feedback { min-height: 5em; padding: .7rem; border-left: 4px solid var(--green); background: white; }
+.practice-feedback[data-kind="error"] { border-color: #b94237; color: #8c3028; }
+@media (max-width: 1100px) { .practice-layout { grid-template-columns: minmax(0, 1fr); } .practice-observation { max-width: 100%; } .practice-observation canvas { max-width: 280px; } }
+@media (max-width: 600px) { .lab-practice { padding: .6rem; } .practice-canvas { aspect-ratio: 1; } .practice-feedback { min-height: 8.2em; } }
 @media (max-width: 600px) { .lab-preview { padding: .6rem; } .lab-preview-canvas { aspect-ratio: 1; } .lab-view-modes .button { flex: 1 1 100%; } }
 * { box-sizing: border-box; }
 body { margin: 0; }
