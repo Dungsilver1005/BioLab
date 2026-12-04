@@ -95,15 +95,32 @@ main, manual deployment, Atlas access or environment configuration changes.
 - Failure-injection browser tests now separately assert expected new error
   diagnostics; they continue to reject unexpected page/console errors.
 
-## Hosted gate — BLOCKED
+## Git / hosted build / runtime gate
+
+- Code committed as `2b2949e61e8d3ec764b2809cf92691e9887e989e`, pushed to
+  `origin/fix/3d-production-loading`. `git ls-remote` verified the remote SHA.
+- Push triggered the existing Vercel integration. GitHub's public commit status
+  context `Vercel` changed from pending to **success**, description
+  `Deployment has completed`. This confirms an actual hosted Preview build,
+  not just a local vendor build. [Deployment inspector](https://vercel.com/dungsilver1005s-projects/bio-lab/5GGBBHgTdWZyXAREoER8zFma1SuH).
+- The branch alias
+  `https://bio-lab-git-fix-3d-production-loading-dungsilver1005s-projects.vercel.app/`
+  redirects unauthenticated root and vendor probes to Vercel login/SSO.
+  Following redirects returns HTML200, **not** a JavaScript200 asset response;
+  hosted runtime/ESM/3D rendering cannot be certified from this session.
+- Production recheck `https://bio-lab-five.vercel.app/vendor/three.js` remains404:
+  no merge to main or Production promotion was performed.
+
+### Remaining gate — BLOCKED
 
 `vercel build --prod --global-config .cache/vercel-cli` returned
 `project_settings_required`: no linked `.vercel/project.json`/project settings.
 No automatic pull of production secrets, new project, deployment or merge was
-performed. The production domain still serves the prior main revision; local
-rendering is verified, **a fixed production build/deployment is NOT verified**.
-After the branch is reviewed/merged/deployed through the existing project,
-rerun the read-only HTTP/CSP/10lab checks against that deployment. The
+performed. The automatic Preview build above succeeded without a local project
+link; **fixed hosted runtime rendering and a Production deployment are NOT
+verified**. Use an authorized authenticated Preview session for runtime checks,
+then review/merge/deploy through the existing project and rerun the read-only
+HTTP/CSP/10lab checks against Production. Do not weaken Preview protection. The
 production-loading browser suite issues only GETs and guest-local lab actions.
 
 ## Changed files
