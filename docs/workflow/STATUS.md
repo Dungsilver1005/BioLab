@@ -126,5 +126,8 @@ Ngoại lệ D23 (user duyệt 2026-11-29): credential hiện có được dùng
 | PROD3D-P03 | DONE | User task | Import/runtime/dispose diagnostics Error/message/stack/cause; undefined/null rejection tests PASS; 193JS PASS |
 | PROD3D-P04 | BLOCKED | PROD3D-P01/P02/P03 | Local193JS/257Python+40AtlasSKIP/19browserPASS;10/10 real WebGL/reset/resume/dispose; cloudPreview buildSUCCESS nhưng SSO chặn render probe, chưa merge/deployProduction; [evidence](../tasks/production-3d-loading-EVIDENCE.md) |
 | PROD3D-P05 | DONE | User task | fix/3d-production-loading đã commit/push; code2b2949e, remote SHA verified; không merge main/deploy thủ công/đổi Atlas hoặc env |
+| VENDORFIX-T01 | DONE | User FIX THREE.JS VENDOR BUILD | Script hiện có đã bundle Three0.187.0+OrbitControls/shared core và license, giữ Chart; không cần sửa source; fresh-output build/import PASS |
+| VENDORFIX-T02 | DONE | VENDORFIX-T01 | npm ci --include=dev/build PASS; exact2exports/revision187/license PASS; JS193 PASS/0FAIL/0SKIP; diff-check PASS; [evidence](../tasks/vendor-build-verification.md) |
+| VENDORFIX-T03 | DONE | VENDORFIX-T02 | Scene import giữ nguyên/đúng; Chrome vendor+10/10lab realWebGL/mode2D+photosynthesis2D PASS; Python static58 PASS; không deploy/commit/push; hosted gate cũ giữ nguyên |
 
 D24/D25 (2026-11-29): Phase4 local được giao; LMS cũ DEFERRED. Ngoại lệ D23 mở rộng Phase4 đúng DB test cũ, không production/hosted/deploy. P01-04 giữ BLOCKED.
