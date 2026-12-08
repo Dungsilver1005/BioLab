@@ -129,5 +129,6 @@ Ngoại lệ D23 (user duyệt 2026-11-29): credential hiện có được dùng
 | VENDORFIX-T01 | DONE | User FIX THREE.JS VENDOR BUILD | Script hiện có đã bundle Three0.187.0+OrbitControls/shared core và license, giữ Chart; không cần sửa source; fresh-output build/import PASS |
 | VENDORFIX-T02 | DONE | VENDORFIX-T01 | npm ci --include=dev/build PASS; exact2exports/revision187/license PASS; JS193 PASS/0FAIL/0SKIP; diff-check PASS; [evidence](../tasks/vendor-build-verification.md) |
 | VENDORFIX-T03 | DONE | VENDORFIX-T02 | Scene import giữ nguyên/đúng; Chrome vendor+10/10lab realWebGL/mode2D+photosynthesis2D PASS; Python static58 PASS; không deploy/commit/push; hosted gate cũ giữ nguyên |
+| HOME-VIDEO-01 | DONE (local) | User request 2026-12-08, E:/SmartBio | Centered YouTube 4LQPBjPSjUo between hero/library; responsive16:9/fullscreen; CSP allowlist; JS193 PASS; Chrome1440/390/320/layout/routes/CSP PASS; no deploy; actual media playback not confirmed |
 
 D24/D25 (2026-11-29): Phase4 local được giao; LMS cũ DEFERRED. Ngoại lệ D23 mở rộng Phase4 đúng DB test cũ, không production/hosted/deploy. P01-04 giữ BLOCKED.
